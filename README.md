@@ -1,6 +1,23 @@
 # Pint Patrol
 
-Pint Patrol: a React Native brewery discovery app using Open Brewery DB.
+Pint Patrol is a polished React Native brewery discovery app built with Expo. It uses live data from Open Brewery DB and lets users browse breweries by country, region/state/province, and city or discover a random brewery.
+
+## Phase 2 status
+
+Pint Patrol currently includes the complete Search, Results, and Details flow:
+
+- Linked Country, State/Province/Region, and City selectors
+- Open Brewery DB search results
+- Closed-brewery filtering
+- Horizontal brewery `FlatList`
+- Previous/next brewery controls and result counter
+- Brewery details with address, phone, brewery type, and website
+- Random brewery discovery
+- Loading, validation, empty, and connection error states
+- Expo Vector Icons and responsive Flexbox layouts
+- React Navigation stack navigation
+- Axios with `async/await`
+- Reusable components and a custom API hook
 
 ## Project proposal
 
@@ -14,11 +31,29 @@ See [PintPatrolProposal.md](PintPatrolProposal.md) for the Phase 1 proposal, inc
 - Base URL: `https://api.openbrewerydb.org/v1`
 - Example search: [Breweries in Vancouver, Canada](https://api.openbrewerydb.org/v1/breweries?by_city=vancouver&by_country=canada)
 
-The current app is a connection test that displays one random brewery using `fetch`. The planned search flow will use Axios with `async/await` to meet the course requirements. API coverage varies by location; some city searches may return no results.
+API coverage varies by location. Some region and city combinations may contain no breweries.
+
+## Features
+
+### Brewery Search
+
+Users select a country, then a state/province/region, and finally a city. The app requests live location-specific breweries from Open Brewery DB.
+
+### Brewery Results
+
+The Results screen uses a horizontal `FlatList` to display brewery cards. Users can swipe or use previous/next controls, and open a brewery's full details.
+
+### Brewery Details
+
+The Details screen displays the brewery name, type, address, and phone number. Missing phones are shown as `Unavailable`. If a brewery has a valid website URL, the Website button opens it with React Native `Linking`.
 
 ## Contributions
 
-This is a solo project, not a group project. The project author is responsible for the proposal, wireframes, app development, API integration, testing, documentation, and presentation.
+This is a solo project, not a group project.
+
+Jordan Champagne is responsible for the project proposal, design decisions, wireframes, app development, API integration, testing, documentation, repository management, and presentation.
+
+GitHub Copilot and Microsoft Copilot were used as development and drafting assistants. The project author reviewed, directed, tested, and approved the final design, source code, proposal, documentation, and feature scope.
 
 ## Screenshots and wireframes
 
@@ -34,6 +69,61 @@ Planned screen flow: **Brewery Search > Brewery Results > Brewery Details**.
 - [Brewery Search](Wireframes/PintPatrolBrewerySearch.png)
 - [Brewery Results](Wireframes/PintPatrolBreweryResults.png)
 - [Brewery Details](Wireframes/PintPatrolBreweryDetails.png)
+
+## Project structure
+
+- `App.js` - application root and React Navigation stack
+- `index.js` - Expo registration entry point
+- `src/screens/` - Search, Results, and Details screens
+- `src/components/` - reusable header, selector, card, and navigation controls
+- `src/hooks/useApiData.js` - reusable API loading/error state hook
+- `src/api/breweryApi.js` - Axios API client and brewery requests
+
+## Technical implementation
+
+- React Native and Expo SDK 58
+- React 19
+- React Navigation native stack
+- Axios with `async/await`
+- Open Brewery DB REST API
+- `useState`, `useReducer`, and `useEffect`
+- Custom `useApiData` hook
+- `FlatList`, `Modal`, `Pressable`, and `StyleSheet`
+- Expo Vector Icons
+- React Native `Linking`
+- Flexbox and max-width layouts for responsive presentation
+
+## Testing checklist
+
+Before the final submission, verify the following on Expo Go and the web build:
+
+- Country, region, and city selections load correctly
+- Search results and random brewery requests work
+- Closed breweries are excluded
+- The brewery counter tracks swipes and arrow controls
+- View Details navigates to the selected brewery
+- Missing phone numbers show `Unavailable`
+- Website URLs open correctly
+- Missing websites disable the Website button
+- Offline and service-error states are understandable
+- Back navigation returns to the previous screen
+- The app remains usable on small and large phone sizes
+
+## Post-submission portfolio: UNO Q kiosk
+
+After the course submission, Pint Patrol can become a touchscreen brewery-discovery kiosk.
+
+Potential kiosk enhancements include:
+
+- Export the Expo web build and serve it locally on an UNO Q single-board computer
+- Launch Chromium in kiosk mode with a 3D-printed touchscreen enclosure
+- Add a full-screen attract or idle screen
+- Add an inactivity timeout that returns from Details or Results to Search
+- Increase button and touch target sizes for kiosk use
+- Add a dedicated "Surprise Me" random-brewery mode
+- Generate and display a QR code for the selected brewery website
+
+The kiosk expansion will remain separate from the Phase 2 course deadline. Course grade verification and final submission remain the priority.
 
 ## Run the app
 

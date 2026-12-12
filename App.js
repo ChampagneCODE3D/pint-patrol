@@ -1,66 +1,29 @@
-import { useEffect, useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import { DetailsScreen } from './src/screens/DetailsScreen';
+import { ResultsScreen } from './src/screens/ResultsScreen';
+import { SearchScreen } from './src/screens/SearchScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  const [breweryName, setBreweryName] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  useEffect(() => {
-    async function loadBrewery() {
-      try {
-        const response = await fetch(
-          'https://api.openbrewerydb.org/v1/breweries/random'
-        );
-
-        if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
-        }
-
-        const breweryResponse = await response.json();
-        const brewery = Array.isArray(breweryResponse)
-          ? breweryResponse[0]
-          : breweryResponse;
-        if (!brewery || typeof brewery.name !== 'string') {
-          throw new Error('The API response did not include a brewery name');
-        }
-
-        setBreweryName(brewery.name);
-      } catch (error) {
-        console.error('Failed to load a brewery from Open Brewery DB:', error);
-        setErrorMessage('Could not load a brewery. Check your connection.');
-      }
-    }
-
-    loadBrewery();
-  }, []);
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Pint Patrol</Text>
-      <Text style={styles.brewery}>
-        {errorMessage || breweryName || 'Loading a brewery...'}
-      </Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <StatusBar style="dark" />
+      <Stack.Navigator
+        initialRouteName="Search"
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: '#F7F9F8' },
+          animation: 'slide_from_right',
+        }}
+      >
+        <Stack.Screen name="Search" component={SearchScreen} />
+        <Stack.Screen name="Results" component={ResultsScreen} />
+        <Stack.Screen name="Details" component={DetailsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    marginBottom: 16,
-  },
-  brewery: {
-    fontSize: 18,
-    textAlign: 'center',
-  },
-});
