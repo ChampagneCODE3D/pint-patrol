@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useReducer, useState } from 'react';
 import {
   ActivityIndicator,
@@ -201,10 +201,9 @@ export function SearchScreen({
             {[
               { id: 'dark', label: 'Dark', icon: 'moon-outline' },
               { id: 'light', label: 'Light', icon: 'sunny-outline' },
-              { id: 'classic', label: 'Classic', icon: 'glass-pint-outline' },
+              { id: 'classic', label: 'Classic', icon: 'beer-outline' },
             ].map((option) => {
               const selected = themeMode === option.id;
-              const ThemeIcon = option.id === 'classic' ? MaterialCommunityIcons : Ionicons;
               return (
                 <Pressable
                   key={option.id}
@@ -221,7 +220,7 @@ export function SearchScreen({
                     pressed && styles.buttonPressed,
                   ]}
                 >
-                  <ThemeIcon
+                  <Ionicons
                     name={option.icon}
                     size={15}
                     color={selected ? theme.text : theme.textMuted}

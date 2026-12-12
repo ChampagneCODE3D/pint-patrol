@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { theme as defaultTheme } from '../theme';
 
@@ -10,7 +10,7 @@ export function Header({ title, theme = defaultTheme, isHome = false, brandColor
       )}
       <View style={styles.logoRow}>
         <View style={[styles.iconCircle, { backgroundColor: theme.surfaceAlt }]}>
-          <MaterialCommunityIcons name="keg" size={38} color={theme.raspberryPale} />
+          <Ionicons name="beer-sharp" size={38} color={theme.raspberryPale} />
         </View>
         <Text style={[styles.title, isHome && styles.tagline, { color: theme.text }]}>
           {title}
