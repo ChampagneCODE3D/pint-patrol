@@ -16,38 +16,43 @@ export const theme = {
 };
 
 export const lightTheme = {
-  background: '#D6EAF4',
-  surface: '#FFFFFF',
-  surfaceAlt: '#D4E5ED',
-  border: '#8BADBF',
-  text: '#1D3440',
-  textMuted: '#5F7480',
-  raspberry: '#A92B59',
-  raspberryLight: '#C64A79',
-  raspberryPale: '#A92B59',
-  green: '#147B7F',
-  greenLight: '#147B7F',
-  pink: '#D66A92',
-  danger: '#8A3030',
-  dangerSurface: '#F7DCDC',
-  disabledOpacity: 1,
-};
-
-export const wireframeTheme = {
-  background: '#FFFFFF',
+  background: '#F4F7F7',
   surface: '#FFFFFF',
   surfaceAlt: '#DCE9EA',
-  border: '#C8D1D2',
+  border: '#A9BDBF',
   text: '#202A2E',
-  textMuted: '#687678',
+  textMuted: '#53676A',
   raspberry: '#6B2AA8',
   raspberryLight: '#8554B5',
-  raspberryPale: '#F4C542',
-  green: '#147B7F',
-  greenLight: '#147B7F',
+  raspberryPale: '#6B2AA8',
+  green: '#116D70',
+  greenPressed: '#106467',
+  greenLight: '#116D70',
   pink: '#E59AB5',
   danger: '#772727',
   dangerSurface: '#FBECEC',
+  disabledOpacity: 1,
+  disabledButton: '#687678',
+};
+
+export const classicTheme = {
+  background: '#F7EDDB',
+  surface: '#FFF9EF',
+  surfaceAlt: '#EBD8BA',
+  border: '#B99B75',
+  text: '#36271D',
+  textMuted: '#67513F',
+  raspberry: '#65402A',
+  raspberryLight: '#805638',
+  raspberryPale: '#8A4C0E',
+  green: '#8A4C0E',
+  greenPressed: '#6D390A',
+  greenLight: '#8A4C0E',
+  pink: '#B97946',
+  danger: '#772727',
+  dangerSurface: '#FBECEC',
+  disabledOpacity: 1,
+  disabledButton: '#67513F',
 };
 
 export const countryFlags = {

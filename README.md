@@ -61,15 +61,18 @@ GitHub Copilot and Microsoft Copilot were used as development and drafting assis
 
 These are phone-width web captures of the Search screen, not screenshots from Expo Go:
 
-| Dark: green title and purple buttons | Light: sky blue and stronger accents |
+| Light: wireframe-inspired | Classic: beer-inspired |
 | --- | --- |
-| ![Dark Search screen with a green title and purple buttons](docs/search-dark-green-lavender.png) | ![Light Search screen with a sky-blue background and colorful buttons](docs/search-light-blue.png) |
+| ![Light Search screen with teal and purple accents](docs/search-light-wireframe.png) | ![Classic Search screen with amber and brown accents](docs/search-classic-earthy.png) |
+
+Earlier captures: [Dark with purple buttons](docs/search-dark-green-lavender.png) and [sky-blue Light](docs/search-light-blue.png).
 
 Design notes:
 
 - The Phase 1 wireframe used "Discover Delightful Draught." The current Search screen uses the clearer "Discover Your Next Brewery" and places the larger Pint Patrol name above the logo.
 - Dark originally used green and raspberry buttons. A lavender-button experiment with dark text was rejected after feedback; the current version uses deeper purple buttons with white text and a green title.
-- Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, the background and borders were strengthened, disabled fields were made more legible, and the green and raspberry buttons were made more vivid.
+- Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, a more vivid sky-blue version was tried. The current Light palette instead draws from the wireframe-inspired design, while Classic uses beer-inspired cream, amber, and brown.
+- The app name and tagline use different colors for visual hierarchy. The random action uses a globe and question mark, and the Search footer moves toward the bottom when extra screen space is available.
 - These are ongoing visual experiments, not final approved designs.
 
 ### Phase 1 wireframes
@@ -112,7 +115,7 @@ Planned screen flow: **Brewery Search > Brewery Results > Brewery Details**.
 
 ## Visual design
 
-Pint Patrol offers Dark, Light, and Classic theme choices. The Search screen currently pairs charcoal with green and purple in Dark, and sky blue with green and raspberry in Light. Country selector options use bundled flag images for supported countries.
+Pint Patrol offers Dark, Light, and Classic theme choices: charcoal with green and purple, wireframe-inspired teal and purple, and beer-inspired cream and amber. Country selector options use bundled flag images for supported countries.
 
 ## Testing checklist
 

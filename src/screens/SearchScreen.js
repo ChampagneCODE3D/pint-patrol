@@ -67,7 +67,6 @@ export function SearchScreen({
   const [searchLoading, setSearchLoading] = useState(false);
   const [randomLoading, setRandomLoading] = useState(false);
   const isDark = themeMode === 'dark';
-  const isLight = themeMode === 'light';
 
   const {
     execute: executeMetaRequest,
@@ -202,7 +201,7 @@ export function SearchScreen({
             {[
               { id: 'dark', label: 'Dark', icon: 'moon-outline' },
               { id: 'light', label: 'Light', icon: 'sunny-outline' },
-              { id: 'wireframe', label: 'Classic', icon: 'grid-outline' },
+              { id: 'classic', label: 'Classic', icon: 'grid-outline' },
             ].map((option) => {
               const selected = themeMode === option.id;
               return (
@@ -243,7 +242,7 @@ export function SearchScreen({
           title="Discover Your Next Brewery"
           theme={theme}
           isHome
-          brandColor={isDark ? theme.greenLight : theme.text}
+          brandColor={theme.greenLight}
         />
 
         {metaLoading && (
@@ -298,7 +297,7 @@ export function SearchScreen({
           style={({ pressed }) => [
             styles.primaryButton,
             isDark && styles.darkActionButton,
-            isLight && { backgroundColor: theme.green },
+            !isDark && { backgroundColor: theme.green },
             pressed && styles.buttonPressed,
             searchLoading && styles.buttonDisabled,
           ]}
@@ -320,7 +319,7 @@ export function SearchScreen({
           style={({ pressed }) => [
             styles.randomButton,
             isDark && styles.darkActionButton,
-            isLight && { backgroundColor: theme.raspberry },
+            !isDark && { backgroundColor: theme.raspberry },
             pressed && styles.buttonPressed,
             randomLoading && styles.buttonDisabled,
           ]}
@@ -330,14 +329,27 @@ export function SearchScreen({
           ) : (
             <>
               <Text style={styles.buttonText}>Random Brewery</Text>
-              <Ionicons name="shuffle" size={20} color="#FFFFFF" />
+              <View style={styles.randomIcon}>
+                <Ionicons name="earth-outline" size={20} color="#FFFFFF" />
+                <Ionicons
+                  name="help-circle"
+                  size={12}
+                  color="#FFFFFF"
+                  style={[
+                    styles.randomIconBadge,
+                    { backgroundColor: isDark ? '#744C98' : theme.raspberry },
+                  ]}
+                />
+              </View>
             </>
           )}
         </Pressable>
 
-        <Text style={[styles.attribution, { color: theme.textMuted }]}>
-          Data provided by Open Brewery DB
-        </Text>
+        <View style={styles.attributionContainer}>
+          <Text style={[styles.attribution, { color: theme.textMuted }]}>
+            Data provided by Open Brewery DB
+          </Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -436,6 +448,17 @@ const styles = StyleSheet.create({
   darkActionButton: {
     backgroundColor: '#744C98',
   },
+  randomIcon: {
+    width: 25,
+    height: 23,
+    justifyContent: 'center',
+  },
+  randomIconBadge: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    borderRadius: 6,
+  },
   buttonPressed: {
     opacity: 0.82,
   },
@@ -447,10 +470,14 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '800',
   },
+  attributionContainer: {
+    flexGrow: 1,
+    justifyContent: 'flex-end',
+    paddingTop: 18,
+  },
   attribution: {
     textAlign: 'center',
     color: defaultTheme.textMuted,
     fontSize: 12,
-    marginTop: 18,
   },
 });

@@ -17,9 +17,11 @@ export function DetailsScreen({ route, navigation, theme }) {
 
   if (!brewery) {
     return (
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
         <View style={styles.notFound}>
-          <Text style={styles.notFoundText}>Brewery details are unavailable.</Text>
+          <Text style={[styles.notFoundText, { color: theme.text }]}>
+            Brewery details are unavailable.
+          </Text>
         </View>
       </SafeAreaView>
     );
@@ -43,12 +45,12 @@ export function DetailsScreen({ route, navigation, theme }) {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
         <Header title="Brewery Details" theme={theme} />
-        <Text style={styles.name}>{brewery.name}</Text>
+        <Text style={[styles.name, { color: theme.text }]}>{brewery.name}</Text>
 
-        <View style={styles.detailsCard}>
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Type</Text>
-            <Text style={styles.detailValue}>
+        <View style={[styles.detailsCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <View style={[styles.detailRow, { borderBottomColor: theme.border }]}>
+            <Text style={[styles.detailLabel, { color: theme.greenLight }]}>Type</Text>
+            <Text style={[styles.detailValue, { color: theme.text }]}>
               {brewery.brewery_type
                 ? brewery.brewery_type.charAt(0).toUpperCase() +
                   brewery.brewery_type.slice(1)
@@ -56,18 +58,20 @@ export function DetailsScreen({ route, navigation, theme }) {
             </Text>
           </View>
 
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Address</Text>
+          <View style={[styles.detailRow, { borderBottomColor: theme.border }]}>
+            <Text style={[styles.detailLabel, { color: theme.greenLight }]}>Address</Text>
             {addressLines.map((line) => (
-              <Text key={line} style={styles.detailValue}>
+              <Text key={line} style={[styles.detailValue, { color: theme.text }]}>
                 {line}
               </Text>
             ))}
           </View>
 
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Phone</Text>
-            <Text style={styles.detailValue}>{brewery.phone || 'Unavailable'}</Text>
+          <View style={[styles.detailRow, { borderBottomColor: theme.border }]}>
+            <Text style={[styles.detailLabel, { color: theme.greenLight }]}>Phone</Text>
+            <Text style={[styles.detailValue, { color: theme.text }]}>
+              {brewery.phone || 'Unavailable'}
+            </Text>
           </View>
 
           <Pressable
@@ -76,7 +80,11 @@ export function DetailsScreen({ route, navigation, theme }) {
             onPress={openWebsite}
             style={({ pressed }) => [
               styles.websiteButton,
-              !brewery.website_url && styles.disabledButton,
+              { backgroundColor: theme.green },
+              !brewery.website_url && [
+                styles.disabledButton,
+                { backgroundColor: theme.disabledButton ?? theme.border },
+              ],
               pressed && brewery.website_url && styles.pressed,
             ]}
           >
@@ -94,12 +102,18 @@ export function DetailsScreen({ route, navigation, theme }) {
         <Pressable
           accessibilityRole="button"
           onPress={() => navigation.goBack()}
-          style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.backButton,
+            { backgroundColor: theme.raspberry },
+            pressed && styles.pressed,
+          ]}
         >
           <Ionicons name="arrow-back" size={20} color="#FFFFFF" />
           <Text style={styles.backText}>Back</Text>
         </Pressable>
-        <Text style={styles.attribution}>Data provided by Open Brewery DB</Text>
+        <Text style={[styles.attribution, { color: theme.textMuted }]}>
+          Data provided by Open Brewery DB
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );

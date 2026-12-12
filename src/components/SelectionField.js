@@ -44,7 +44,7 @@ export function SelectionField({
               opacity: theme.disabledOpacity ?? 0.7,
             },
           ],
-          pressed && !disabled && styles.pressed,
+          pressed && !disabled && [styles.pressed, { borderColor: theme.green }],
         ]}
       >
         <View>
@@ -76,7 +76,7 @@ export function SelectionField({
             style={[styles.sheet, { backgroundColor: theme.surface, borderColor: theme.border }]}
             onPress={(event) => event.stopPropagation()}
           >
-            <View style={styles.sheetHandle} />
+            <View style={[styles.sheetHandle, { backgroundColor: theme.border }]} />
             <Text style={[styles.sheetTitle, { color: theme.text }]}>{label}</Text>
             <ScrollView
               style={styles.optionList}
@@ -96,7 +96,7 @@ export function SelectionField({
                       styles.selectedOption,
                       { backgroundColor: theme.surfaceAlt },
                     ],
-                    pressed && styles.optionPressed,
+                    pressed && [styles.optionPressed, { backgroundColor: theme.surfaceAlt }],
                   ]}
                 >
                   <View style={styles.optionLabel}>

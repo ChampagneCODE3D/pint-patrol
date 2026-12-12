@@ -11,14 +11,23 @@ export function BreweryCard({ brewery, onViewDetails, theme = defaultTheme }) {
     <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
       <View style={[styles.typeBadge, { backgroundColor: theme.surfaceAlt }]}>
         <Ionicons name="beer-outline" size={15} color={theme.greenLight} />
-        <Text style={styles.typeText}>{brewery.brewery_type || 'Brewery'}</Text>
+        <Text style={[styles.typeText, { color: theme.greenLight }]}>
+          {brewery.brewery_type || 'Brewery'}
+        </Text>
       </View>
       <Text style={[styles.name, { color: theme.text }]}>{brewery.name}</Text>
       <Text style={[styles.address, { color: theme.textMuted }]}>{address || 'Address unavailable'}</Text>
       <Pressable
         accessibilityRole="button"
         onPress={() => onViewDetails(brewery)}
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        style={({ pressed }) => [
+          styles.button,
+          { backgroundColor: theme.green },
+          pressed && [
+            styles.buttonPressed,
+            theme.greenPressed && { backgroundColor: theme.greenPressed },
+          ],
+        ]}
       >
         <Text style={styles.buttonText}>View Details</Text>
         <Ionicons name="information-circle-outline" size={20} color="#FFFFFF" />

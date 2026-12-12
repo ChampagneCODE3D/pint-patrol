@@ -4,9 +4,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import {
+  classicTheme,
   lightTheme,
   theme as darkTheme,
-  wireframeTheme,
 } from './src/theme';
 
 import { DetailsScreen } from './src/screens/DetailsScreen';
@@ -20,7 +20,7 @@ export default function App() {
   const themes = {
     dark: darkTheme,
     light: lightTheme,
-    wireframe: wireframeTheme,
+    classic: classicTheme,
   };
   const activeTheme = themes[themeMode];
 

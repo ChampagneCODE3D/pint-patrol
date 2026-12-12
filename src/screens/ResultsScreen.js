@@ -33,13 +33,15 @@ export function ResultsScreen({ route, navigation, theme }) {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <View style={styles.content}>
         <Header title="Brewery Results" theme={theme} />
-        <Text style={styles.location}>{location || 'Brewery search results'}</Text>
+        <Text style={[styles.location, { color: theme.greenLight }]}>
+          {location || 'Brewery search results'}
+        </Text>
 
         {breweries.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons name="search-outline" size={44} color={theme.greenLight} />
-            <Text style={styles.emptyTitle}>No breweries found</Text>
-            <Text style={styles.emptyText}>
+            <Text style={[styles.emptyTitle, { color: theme.text }]}>No breweries found</Text>
+            <Text style={[styles.emptyText, { color: theme.textMuted }]}>
               Try a nearby city or another region from the search screen.
             </Text>
           </View>
@@ -89,7 +91,11 @@ export function ResultsScreen({ route, navigation, theme }) {
         <Pressable
           accessibilityRole="button"
           onPress={() => navigation.goBack()}
-          style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.backButton,
+            { backgroundColor: theme.raspberry },
+            pressed && styles.pressed,
+          ]}
         >
           <Ionicons name="arrow-back" size={20} color="#FFFFFF" />
           <Text style={styles.backText}>Back</Text>

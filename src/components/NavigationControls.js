@@ -12,13 +12,14 @@ export function NavigationControls({ index, count, onPrevious, onNext, theme = d
         onPress={onPrevious}
         style={({ pressed }) => [
           styles.arrow,
+          { backgroundColor: theme.raspberry },
           count === 0 && styles.disabled,
           pressed && styles.pressed,
         ]}
       >
         <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
       </Pressable>
-      <Text style={styles.counter}>
+      <Text style={[styles.counter, { color: theme.text }]}>
         {count === 0 ? '0 of 0' : `${index + 1} of ${count}`}
       </Text>
       <Pressable
@@ -28,6 +29,7 @@ export function NavigationControls({ index, count, onPrevious, onNext, theme = d
         onPress={onNext}
         style={({ pressed }) => [
           styles.arrow,
+          { backgroundColor: theme.raspberry },
           count === 0 && styles.disabled,
           pressed && styles.pressed,
         ]}
