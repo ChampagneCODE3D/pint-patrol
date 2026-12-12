@@ -1,20 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../theme';
+import { theme as defaultTheme } from '../theme';
 
-export function BreweryCard({ brewery, onViewDetails }) {
+export function BreweryCard({ brewery, onViewDetails, theme = defaultTheme }) {
   const address = [brewery.address_1, brewery.city, brewery.state_province]
     .filter(Boolean)
     .join(', ');
 
   return (
-    <View style={styles.card}>
-      <View style={styles.typeBadge}>
+    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+      <View style={[styles.typeBadge, { backgroundColor: theme.surfaceAlt }]}>
         <Ionicons name="beer-outline" size={15} color={theme.greenLight} />
         <Text style={styles.typeText}>{brewery.brewery_type || 'Brewery'}</Text>
       </View>
-      <Text style={styles.name}>{brewery.name}</Text>
-      <Text style={styles.address}>{address || 'Address unavailable'}</Text>
+      <Text style={[styles.name, { color: theme.text }]}>{brewery.name}</Text>
+      <Text style={[styles.address, { color: theme.textMuted }]}>{address || 'Address unavailable'}</Text>
       <Pressable
         accessibilityRole="button"
         onPress={() => onViewDetails(brewery)}
@@ -31,9 +31,9 @@ const styles = StyleSheet.create({
   card: {
     minHeight: 270,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: defaultTheme.border,
     borderRadius: 12,
-    backgroundColor: theme.surface,
+    backgroundColor: defaultTheme.surface,
     padding: 18,
   },
   typeBadge: {
@@ -41,25 +41,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: theme.surfaceAlt,
+    backgroundColor: defaultTheme.surfaceAlt,
     borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   typeText: {
-    color: theme.greenLight,
+    color: defaultTheme.greenLight,
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'capitalize',
   },
   name: {
-    color: theme.text,
+    color: defaultTheme.text,
     fontSize: 22,
     fontWeight: '800',
     marginTop: 18,
   },
   address: {
-    color: theme.textMuted,
+    color: defaultTheme.textMuted,
     fontSize: 15,
     lineHeight: 22,
     marginTop: 8,
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     height: 52,
     marginTop: 'auto',
     borderRadius: 8,
-    backgroundColor: theme.green,
+    backgroundColor: defaultTheme.green,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

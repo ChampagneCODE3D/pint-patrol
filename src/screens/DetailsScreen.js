@@ -12,7 +12,7 @@ import {
 import { Header } from '../components/Header';
 import { theme } from '../theme';
 
-export function DetailsScreen({ route, navigation }) {
+export function DetailsScreen({ route, navigation, theme }) {
   const brewery = route.params?.brewery;
 
   if (!brewery) {
@@ -40,9 +40,9 @@ export function DetailsScreen({ route, navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Header title="Brewery Details" />
+        <Header title="Brewery Details" theme={theme} />
         <Text style={styles.name}>{brewery.name}</Text>
 
         <View style={styles.detailsCard}>

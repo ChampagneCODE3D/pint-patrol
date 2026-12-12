@@ -9,7 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { countryFlags, theme } from '../theme';
+import { countryFlags, theme as defaultTheme } from '../theme';
 
 export function SelectionField({
   label,
@@ -18,6 +18,7 @@ export function SelectionField({
   onSelect,
   disabled = false,
   loading = false,
+  theme = defaultTheme,
 }) {
   const [visible, setVisible] = useState(false);
   const sortedOptions = useMemo(
@@ -34,12 +35,13 @@ export function SelectionField({
         onPress={() => setVisible(true)}
         style={({ pressed }) => [
           styles.field,
+          { backgroundColor: theme.surface, borderColor: theme.border },
           disabled && styles.disabled,
           pressed && !disabled && styles.pressed,
         ]}
       >
         <View>
-          <Text style={styles.label}>{label}</Text>
+          <Text style={[styles.label, { color: theme.greenLight }]}>{label}</Text>
           <View style={styles.valueRow}>
             {value && label === 'Country' && (
               <Image
@@ -48,7 +50,7 @@ export function SelectionField({
                 resizeMode="contain"
               />
             )}
-            <Text style={styles.value} numberOfLines={1}>
+            <Text style={[styles.value, { color: theme.text }]} numberOfLines={1}>
               {loading ? 'Loading...' : value || 'Select'}
             </Text>
           </View>
@@ -63,7 +65,10 @@ export function SelectionField({
         onRequestClose={() => setVisible(false)}
       >
         <Pressable style={styles.backdrop} onPress={() => setVisible(false)}>
-          <Pressable style={styles.sheet} onPress={(event) => event.stopPropagation()}>
+          <Pressable
+            style={[styles.sheet, { backgroundColor: theme.surface, borderColor: theme.border }]}
+            onPress={(event) => event.stopPropagation()}
+          >
             <View style={styles.sheetHandle} />
             <Text style={styles.sheetTitle}>{label}</Text>
             <ScrollView style={styles.optionList}>
@@ -76,6 +81,7 @@ export function SelectionField({
                   }}
                   style={({ pressed }) => [
                     styles.option,
+                    { borderBottomColor: theme.border },
                     option === value && styles.selectedOption,
                     pressed && styles.optionPressed,
                   ]}
@@ -88,7 +94,13 @@ export function SelectionField({
                         resizeMode="contain"
                       />
                     )}
-                    <Text style={[styles.optionText, option === value && styles.selectedText]}>
+                    <Text
+                      style={[
+                        styles.optionText,
+                        { color: theme.text },
+                        option === value && [styles.selectedText, { color: theme.greenLight }],
+                      ]}
+                    >
                       {option}
                     </Text>
                   </View>
@@ -109,9 +121,9 @@ const styles = StyleSheet.create({
   field: {
     minHeight: 68,
     borderWidth: 1,
-    borderColor: theme.border,
+    borderColor: defaultTheme.border,
     borderRadius: 10,
-    backgroundColor: theme.surface,
+    backgroundColor: defaultTheme.surface,
     paddingHorizontal: 14,
     paddingVertical: 9,
     marginBottom: 12,
@@ -120,20 +132,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   disabled: {
-    backgroundColor: theme.surfaceAlt,
+    backgroundColor: defaultTheme.surfaceAlt,
     opacity: 0.7,
   },
   pressed: {
-    borderColor: theme.green,
+    borderColor: defaultTheme.green,
   },
   label: {
-    color: theme.greenLight,
+    color: defaultTheme.greenLight,
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 3,
   },
   value: {
-    color: theme.text,
+    color: defaultTheme.text,
     fontSize: 16,
   },
   valueRow: {
@@ -156,12 +168,12 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 520,
     alignSelf: 'center',
-    backgroundColor: theme.surface,
+    backgroundColor: defaultTheme.surface,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: theme.border,
+    borderColor: defaultTheme.border,
     paddingHorizontal: 18,
     paddingBottom: 24,
   },
@@ -170,14 +182,14 @@ const styles = StyleSheet.create({
     width: 48,
     height: 5,
     borderRadius: 3,
-    backgroundColor: theme.border,
+    backgroundColor: defaultTheme.border,
     marginTop: 10,
     marginBottom: 10,
   },
   sheetTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: theme.text,
+    color: defaultTheme.text,
     marginBottom: 10,
   },
   optionList: {
@@ -186,19 +198,19 @@ const styles = StyleSheet.create({
   option: {
     minHeight: 52,
     borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    borderBottomColor: defaultTheme.border,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   selectedOption: {
-    backgroundColor: theme.surfaceAlt,
+    backgroundColor: defaultTheme.surfaceAlt,
   },
   optionPressed: {
-    backgroundColor: theme.surfaceAlt,
+    backgroundColor: defaultTheme.surfaceAlt,
   },
   optionText: {
-    color: theme.text,
+    color: defaultTheme.text,
     fontSize: 16,
   },
   optionLabel: {
@@ -212,7 +224,7 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   selectedText: {
-    color: theme.greenLight,
+    color: defaultTheme.greenLight,
     fontWeight: '700',
   },
 });

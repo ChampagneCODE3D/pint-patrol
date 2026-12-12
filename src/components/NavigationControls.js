@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../theme';
+import { theme as defaultTheme } from '../theme';
 
-export function NavigationControls({ index, count, onPrevious, onNext }) {
+export function NavigationControls({ index, count, onPrevious, onNext, theme = defaultTheme }) {
   return (
     <View style={styles.row}>
       <Pressable
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: theme.raspberry,
+    backgroundColor: defaultTheme.raspberry,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   counter: {
     minWidth: 70,
     textAlign: 'center',
-    color: theme.text,
+    color: defaultTheme.text,
     fontSize: 16,
     fontWeight: '700',
   },

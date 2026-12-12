@@ -15,6 +15,40 @@ export const theme = {
   dangerSurface: '#4A252C',
 };
 
+export const lightTheme = {
+  background: '#EEF1F3',
+  surface: '#FFFFFF',
+  surfaceAlt: '#E2E7EA',
+  border: '#AAB3B8',
+  text: '#111518',
+  textMuted: '#4F5A60',
+  raspberry: '#7A1F4D',
+  raspberryLight: '#A92B59',
+  raspberryPale: '#A92B59',
+  green: '#116C63',
+  greenLight: '#116C63',
+  pink: '#B75F82',
+  danger: '#8A2020',
+  dangerSurface: '#F8DADA',
+};
+
+export const wireframeTheme = {
+  background: '#FFFFFF',
+  surface: '#FFFFFF',
+  surfaceAlt: '#DCE9EA',
+  border: '#C8D1D2',
+  text: '#202A2E',
+  textMuted: '#687678',
+  raspberry: '#6B2AA8',
+  raspberryLight: '#8554B5',
+  raspberryPale: '#F4C542',
+  green: '#147B7F',
+  greenLight: '#147B7F',
+  pink: '#E59AB5',
+  danger: '#772727',
+  dangerSurface: '#FBECEC',
+};
+
 export const countryFlags = {
   Australia: require('../assets/flags/au.png'),
   Austria: require('../assets/flags/at.png'),

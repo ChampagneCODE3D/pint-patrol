@@ -15,7 +15,7 @@ import { Header } from '../components/Header';
 import { NavigationControls } from '../components/NavigationControls';
 import { theme } from '../theme';
 
-export function ResultsScreen({ route, navigation }) {
+export function ResultsScreen({ route, navigation, theme }) {
   const { breweries = [], location = '' } = route.params || {};
   const [index, setIndex] = useState(0);
   const listRef = useRef(null);
@@ -30,9 +30,9 @@ export function ResultsScreen({ route, navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <View style={styles.content}>
-        <Header title="Brewery Results" />
+        <Header title="Brewery Results" theme={theme} />
         <Text style={styles.location}>{location || 'Brewery search results'}</Text>
 
         {breweries.length === 0 ? (
@@ -68,6 +68,7 @@ export function ResultsScreen({ route, navigation }) {
                 <View style={{ width: cardWidth }}>
                   <BreweryCard
                     brewery={item}
+                    theme={theme}
                     onViewDetails={(brewery) =>
                       navigation.navigate('Details', { brewery })
                     }
@@ -80,6 +81,7 @@ export function ResultsScreen({ route, navigation }) {
               count={breweries.length}
               onPrevious={() => scrollTo(index - 1)}
               onNext={() => scrollTo(index + 1)}
+              theme={theme}
             />
           </>
         )}

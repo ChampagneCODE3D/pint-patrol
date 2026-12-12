@@ -14,7 +14,7 @@ import { getBreweries, getMeta, getRandomBrewery } from '../api/breweryApi';
 import { Header } from '../components/Header';
 import { SelectionField } from '../components/SelectionField';
 import { useApiData } from '../hooks/useApiData';
-import { theme } from '../theme';
+import { theme as defaultTheme } from '../theme';
 
 const initialFilters = {
   country: '',
@@ -55,7 +55,7 @@ function uniqueSorted(values) {
   return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
 }
 
-export function SearchScreen({ navigation }) {
+export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
   const [filters, dispatch] = useReducer(filterReducer, initialFilters);
   const [locationLoading, setLocationLoading] = useState('');
   const [actionError, setActionError] = useState('');
@@ -177,9 +177,44 @@ export function SearchScreen({ navigation }) {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Header title="Discover Your Next Brewery" />
+        <View style={styles.themeRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Switch to ${themeMode === 'dark'
+              ? 'light'
+              : themeMode === 'light'
+                ? 'wireframe'
+                : 'dark'} mode`}
+            onPress={onToggleTheme}
+            style={({ pressed }) => [
+              styles.themeButton,
+              { borderColor: theme.border, backgroundColor: theme.surfaceAlt },
+              pressed && styles.buttonPressed,
+            ]}
+          >
+            <Ionicons
+              name={
+                themeMode === 'dark'
+                  ? 'sunny-outline'
+                  : themeMode === 'light'
+                    ? 'color-palette-outline'
+                    : 'moon-outline'
+              }
+              size={18}
+              color={theme.text}
+            />
+            <Text style={[styles.themeText, { color: theme.text }]}>
+              {themeMode === 'dark'
+                ? 'Light mode'
+                : themeMode === 'light'
+                  ? 'Wireframe mode'
+                  : 'Dark mode'}
+            </Text>
+          </Pressable>
+        </View>
+        <Header title="Discover Your Next Brewery" theme={theme} />
 
         {metaLoading && (
           <View style={styles.initialLoading}>
@@ -194,6 +229,7 @@ export function SearchScreen({ navigation }) {
           options={filters.countries}
           onSelect={handleCountrySelect}
           disabled={metaLoading || filters.countries.length === 0}
+          theme={theme}
         />
         <SelectionField
           label="State / Province / Region"
@@ -202,6 +238,7 @@ export function SearchScreen({ navigation }) {
           onSelect={handleStateSelect}
           disabled={!filters.country || locationLoading === 'state'}
           loading={locationLoading === 'state'}
+          theme={theme}
         />
         <SelectionField
           label="City"
@@ -210,6 +247,7 @@ export function SearchScreen({ navigation }) {
           onSelect={(city) => dispatch({ type: 'CITY', value: city })}
           disabled={!filters.state || locationLoading === 'city'}
           loading={locationLoading === 'city'}
+          theme={theme}
         />
 
         {(actionError || metaError) && (
@@ -266,9 +304,27 @@ export function SearchScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  themeRow: {
+    width: '100%',
+    alignItems: 'flex-end',
+    marginBottom: 2,
+  },
+  themeButton: {
+    height: 38,
+    borderWidth: 1,
+    borderRadius: 19,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+  },
+  themeText: {
+    fontSize: 13,
+    fontWeight: '800',
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: theme.background,
+    backgroundColor: defaultTheme.background,
   },
   content: {
     flexGrow: 1,
@@ -287,25 +343,25 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   initialLoadingText: {
-    color: theme.textMuted,
+    color: defaultTheme.textMuted,
   },
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     borderRadius: 8,
-    backgroundColor: theme.dangerSurface,
+    backgroundColor: defaultTheme.dangerSurface,
     padding: 12,
     marginBottom: 12,
   },
   errorText: {
     flex: 1,
-    color: theme.danger,
+    color: defaultTheme.danger,
   },
   primaryButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: theme.green,
+    backgroundColor: defaultTheme.green,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -314,7 +370,7 @@ const styles = StyleSheet.create({
   randomButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: theme.raspberry,
+    backgroundColor: defaultTheme.raspberry,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -334,7 +390,7 @@ const styles = StyleSheet.create({
   },
   attribution: {
     textAlign: 'center',
-    color: theme.textMuted,
+    color: defaultTheme.textMuted,
     fontSize: 12,
     marginTop: 18,
   },
