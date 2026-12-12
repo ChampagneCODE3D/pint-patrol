@@ -296,7 +296,7 @@ export function SearchScreen({
           onPress={handleSearch}
           style={({ pressed }) => [
             styles.primaryButton,
-            isDark && styles.darkActionButton,
+            isDark && styles.darkSearchButton,
             !isDark && { backgroundColor: theme.green },
             pressed && styles.buttonPressed,
             searchLoading && styles.buttonDisabled,
@@ -447,6 +447,9 @@ const styles = StyleSheet.create({
   },
   darkActionButton: {
     backgroundColor: '#744C98',
+  },
+  darkSearchButton: {
+    backgroundColor: '#237E68',
   },
   randomIcon: {
     width: 25,

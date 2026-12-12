@@ -65,12 +65,12 @@ These are phone-width web captures of the Search screen, not screenshots from Ex
 | --- | --- |
 | ![Light Search screen with teal and purple accents](docs/search-light-wireframe.png) | ![Classic Search screen with amber and brown accents](docs/search-classic-earthy.png) |
 
-Earlier captures: [Dark with purple buttons](docs/search-dark-green-lavender.png) and [sky-blue Light](docs/search-light-blue.png).
+More captures: [Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [earlier Dark with purple buttons](docs/search-dark-green-lavender.png), and [sky-blue Light](docs/search-light-blue.png).
 
 Design notes:
 
 - The Phase 1 wireframe used "Discover Delightful Draught." The current Search screen uses the clearer "Discover Your Next Brewery" and places the larger Pint Patrol name above the logo.
-- Dark originally used green and raspberry buttons. A lavender-button experiment with dark text was rejected after feedback; the current version uses deeper purple buttons with white text and a green title.
+- Dark originally used green and raspberry buttons. A lavender-button experiment with dark text was rejected after feedback; a later version used two purple buttons. The current version pairs green and purple buttons with white text and a green title.
 - Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, a more vivid sky-blue version was tried. The current Light palette instead draws from the wireframe-inspired design, while Classic uses beer-inspired cream, amber, and brown.
 - The app name and tagline use different colors for visual hierarchy. The random action uses a globe and question mark, and the Search footer moves toward the bottom when extra screen space is available.
 - These are ongoing visual experiments, not final approved designs.
