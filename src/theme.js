@@ -22,6 +22,7 @@ export const lightTheme = {
   border: '#A9BDBF',
   text: '#202A2E',
   textMuted: '#53676A',
+  selectionColor: '#000000',
   raspberry: '#6B2AA8',
   raspberryLight: '#8554B5',
   raspberryPale: '#6B2AA8',

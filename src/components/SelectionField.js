@@ -57,12 +57,19 @@ export function SelectionField({
                 resizeMode="contain"
               />
             )}
-            <Text style={[styles.value, { color: theme.text }]} numberOfLines={1}>
+            <Text
+              style={[styles.value, { color: theme.selectionColor ?? theme.text }]}
+              numberOfLines={1}
+            >
               {loading ? 'Loading...' : value || 'Select'}
             </Text>
           </View>
         </View>
-        <Ionicons name="chevron-down" size={20} color={theme.textMuted} />
+        <Ionicons
+          name="chevron-down"
+          size={20}
+          color={theme.selectionColor ?? theme.textMuted}
+        />
       </Pressable>
 
       <Modal
