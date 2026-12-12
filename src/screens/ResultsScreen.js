@@ -13,6 +13,7 @@ import {
 import { BreweryCard } from '../components/BreweryCard';
 import { Header } from '../components/Header';
 import { NavigationControls } from '../components/NavigationControls';
+import { theme } from '../theme';
 
 export function ResultsScreen({ route, navigation }) {
   const { breweries = [], location = '' } = route.params || {};
@@ -36,7 +37,7 @@ export function ResultsScreen({ route, navigation }) {
 
         {breweries.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons name="search-outline" size={44} color="#147B7F" />
+            <Ionicons name="search-outline" size={44} color={theme.greenLight} />
             <Text style={styles.emptyTitle}>No breweries found</Text>
             <Text style={styles.emptyText}>
               Try a nearby city or another region from the search screen.
@@ -99,7 +100,7 @@ export function ResultsScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F7F9F8',
+    backgroundColor: theme.background,
   },
   content: {
     flex: 1,
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
   },
   location: {
     textAlign: 'center',
-    color: '#147B7F',
+    color: theme.greenLight,
     fontSize: 16,
     fontWeight: '800',
     marginBottom: 8,
@@ -124,20 +125,20 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   emptyTitle: {
-    color: '#202A2E',
+    color: theme.text,
     fontSize: 22,
     fontWeight: '800',
     marginTop: 12,
   },
   emptyText: {
-    color: '#687678',
+    color: theme.textMuted,
     textAlign: 'center',
     marginTop: 8,
   },
   backButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: '#6B2AA8',
+    backgroundColor: theme.raspberry,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

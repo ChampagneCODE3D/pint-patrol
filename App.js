@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
+import { theme } from './src/theme';
 
 import { DetailsScreen } from './src/screens/DetailsScreen';
 import { ResultsScreen } from './src/screens/ResultsScreen';
@@ -11,12 +12,12 @@ const Stack = createNativeStackNavigator();
 export default function App() {
   return (
     <NavigationContainer>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <Stack.Navigator
         initialRouteName="Search"
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: '#F7F9F8' },
+          contentStyle: { backgroundColor: theme.background },
           animation: 'slide_from_right',
         }}
       >

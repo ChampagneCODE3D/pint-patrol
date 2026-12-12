@@ -14,6 +14,7 @@ import { getBreweries, getMeta, getRandomBrewery } from '../api/breweryApi';
 import { Header } from '../components/Header';
 import { SelectionField } from '../components/SelectionField';
 import { useApiData } from '../hooks/useApiData';
+import { theme } from '../theme';
 
 const initialFilters = {
   country: '',
@@ -182,7 +183,7 @@ export function SearchScreen({ navigation }) {
 
         {metaLoading && (
           <View style={styles.initialLoading}>
-            <ActivityIndicator size="small" color="#147B7F" />
+            <ActivityIndicator size="small" color={theme.greenLight} />
             <Text style={styles.initialLoadingText}>Loading locations...</Text>
           </View>
         )}
@@ -213,7 +214,7 @@ export function SearchScreen({ navigation }) {
 
         {(actionError || metaError) && (
           <View style={styles.errorBox}>
-            <Ionicons name="warning-outline" size={20} color="#9A2D2D" />
+            <Ionicons name="warning-outline" size={20} color={theme.danger} />
             <Text style={styles.errorText}>{actionError || metaError}</Text>
           </View>
         )}
@@ -267,7 +268,7 @@ export function SearchScreen({ navigation }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F7F9F8',
+    backgroundColor: theme.background,
   },
   content: {
     flexGrow: 1,
@@ -286,25 +287,25 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   initialLoadingText: {
-    color: '#687678',
+    color: theme.textMuted,
   },
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     borderRadius: 8,
-    backgroundColor: '#FBECEC',
+    backgroundColor: theme.dangerSurface,
     padding: 12,
     marginBottom: 12,
   },
   errorText: {
     flex: 1,
-    color: '#772727',
+    color: theme.danger,
   },
   primaryButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: '#147B7F',
+    backgroundColor: theme.green,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -313,7 +314,7 @@ const styles = StyleSheet.create({
   randomButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: '#6B2AA8',
+    backgroundColor: theme.raspberry,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -333,7 +334,7 @@ const styles = StyleSheet.create({
   },
   attribution: {
     textAlign: 'center',
-    color: '#7A8587',
+    color: theme.textMuted,
     fontSize: 12,
     marginTop: 18,
   },

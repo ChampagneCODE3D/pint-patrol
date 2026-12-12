@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import {
+  Image,
   Modal,
   Pressable,
   ScrollView,
@@ -8,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { countryFlags, theme } from '../theme';
 
 export function SelectionField({
   label,
@@ -38,11 +40,20 @@ export function SelectionField({
       >
         <View>
           <Text style={styles.label}>{label}</Text>
-          <Text style={styles.value} numberOfLines={1}>
-            {loading ? 'Loading...' : value || 'Select'}
-          </Text>
+          <View style={styles.valueRow}>
+            {value && label === 'Country' && (
+              <Image
+                source={countryFlags[value]}
+                style={styles.flag}
+                resizeMode="contain"
+              />
+            )}
+            <Text style={styles.value} numberOfLines={1}>
+              {loading ? 'Loading...' : value || 'Select'}
+            </Text>
+          </View>
         </View>
-        <Ionicons name="chevron-down" size={20} color="#5C686B" />
+        <Ionicons name="chevron-down" size={20} color={theme.textMuted} />
       </Pressable>
 
       <Modal
@@ -69,11 +80,20 @@ export function SelectionField({
                     pressed && styles.optionPressed,
                   ]}
                 >
-                  <Text style={[styles.optionText, option === value && styles.selectedText]}>
-                    {option}
-                  </Text>
+                  <View style={styles.optionLabel}>
+                    {label === 'Country' && (
+                      <Image
+                        source={countryFlags[option]}
+                        style={styles.optionFlag}
+                        resizeMode="contain"
+                      />
+                    )}
+                    <Text style={[styles.optionText, option === value && styles.selectedText]}>
+                      {option}
+                    </Text>
+                  </View>
                   {option === value && (
-                    <Ionicons name="checkmark-circle" size={20} color="#147B7F" />
+                    <Ionicons name="checkmark-circle" size={20} color={theme.greenLight} />
                   )}
                 </Pressable>
               ))}
@@ -89,9 +109,9 @@ const styles = StyleSheet.create({
   field: {
     minHeight: 68,
     borderWidth: 1,
-    borderColor: '#C8D1D2',
+    borderColor: theme.border,
     borderRadius: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: theme.surface,
     paddingHorizontal: 14,
     paddingVertical: 9,
     marginBottom: 12,
@@ -100,32 +120,48 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   disabled: {
-    backgroundColor: '#F1F4F4',
+    backgroundColor: theme.surfaceAlt,
     opacity: 0.7,
   },
   pressed: {
-    borderColor: '#147B7F',
+    borderColor: theme.green,
   },
   label: {
-    color: '#147B7F',
+    color: theme.greenLight,
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 3,
   },
   value: {
-    color: '#202A2E',
+    color: theme.text,
     fontSize: 16,
+  },
+  valueRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  flag: {
+    width: 32,
+    height: 22,
+    marginRight: 8,
+    borderRadius: 3,
   },
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(18, 31, 34, 0.42)',
+    backgroundColor: 'rgba(8, 10, 12, 0.72)',
     justifyContent: 'flex-end',
   },
   sheet: {
     maxHeight: '72%',
-    backgroundColor: '#FFFFFF',
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    backgroundColor: theme.surface,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
+    borderWidth: 1,
+    borderBottomWidth: 0,
+    borderColor: theme.border,
     paddingHorizontal: 18,
     paddingBottom: 24,
   },
@@ -134,14 +170,14 @@ const styles = StyleSheet.create({
     width: 48,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#CDD6D7',
+    backgroundColor: theme.border,
     marginTop: 10,
     marginBottom: 10,
   },
   sheetTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#202A2E',
+    color: theme.text,
     marginBottom: 10,
   },
   optionList: {
@@ -150,23 +186,33 @@ const styles = StyleSheet.create({
   option: {
     minHeight: 52,
     borderBottomWidth: 1,
-    borderBottomColor: '#EDF1F1',
+    borderBottomColor: theme.border,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   selectedOption: {
-    backgroundColor: '#F1F8F8',
+    backgroundColor: theme.surfaceAlt,
   },
   optionPressed: {
-    backgroundColor: '#EAF4F3',
+    backgroundColor: theme.surfaceAlt,
   },
   optionText: {
-    color: '#273336',
+    color: theme.text,
     fontSize: 16,
   },
+  optionLabel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  optionFlag: {
+    width: 38,
+    height: 25,
+    marginRight: 10,
+    borderRadius: 3,
+  },
   selectedText: {
-    color: '#147B7F',
+    color: theme.greenLight,
     fontWeight: '700',
   },
 });

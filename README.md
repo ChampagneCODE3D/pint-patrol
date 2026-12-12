@@ -93,6 +93,10 @@ Planned screen flow: **Brewery Search > Brewery Results > Brewery Details**.
 - React Native `Linking`
 - Flexbox and max-width layouts for responsive presentation
 
+## Visual design
+
+Pint Patrol uses a charcoal, raspberry, green, and pink visual theme. Country selector options include emoji flag representations for the countries currently exposed by Open Brewery DB.
+
 ## Testing checklist
 
 Before the final submission, verify the following on Expo Go and the web build:

@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
+import { theme } from '../theme';
 
 export function Header({ title }) {
   return (
     <View style={styles.container}>
       <View style={styles.logoRow}>
         <View style={styles.iconCircle}>
-          <Ionicons name="beer-outline" size={32} color="#F4C542" />
+          <Ionicons name="beer-outline" size={32} color={theme.raspberryPale} />
         </View>
         <Text style={styles.title}>{title}</Text>
       </View>
@@ -27,18 +28,18 @@ const styles = StyleSheet.create({
     width: 74,
     height: 74,
     borderRadius: 37,
-    backgroundColor: '#EAF4F3',
+    backgroundColor: theme.surfaceAlt,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
   },
   title: {
-    color: '#202A2E',
+    color: theme.text,
     fontSize: 24,
     fontWeight: '800',
   },
   appName: {
-    color: '#147B7F',
+    color: theme.greenLight,
     fontSize: 13,
     fontWeight: '700',
     marginTop: 2,

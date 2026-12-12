@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { Header } from '../components/Header';
+import { theme } from '../theme';
 
 export function DetailsScreen({ route, navigation }) {
   const brewery = route.params?.brewery;
@@ -107,7 +108,7 @@ export function DetailsScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F7F9F8',
+    backgroundColor: theme.background,
   },
   content: {
     flexGrow: 1,
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   name: {
-    color: '#202A2E',
+    color: theme.text,
     fontSize: 23,
     fontWeight: '800',
     textAlign: 'center',
@@ -127,32 +128,32 @@ const styles = StyleSheet.create({
   },
   detailsCard: {
     borderWidth: 1,
-    borderColor: '#CED8D9',
+    borderColor: theme.border,
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: theme.surface,
     padding: 16,
   },
   detailRow: {
     borderBottomWidth: 1,
-    borderBottomColor: '#EDF1F1',
+    borderBottomColor: theme.border,
     paddingVertical: 12,
   },
   detailLabel: {
-    color: '#147B7F',
+    color: theme.greenLight,
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
     marginBottom: 5,
   },
   detailValue: {
-    color: '#273336',
+    color: theme.text,
     fontSize: 16,
     lineHeight: 23,
   },
   websiteButton: {
     height: 52,
     borderRadius: 8,
-    backgroundColor: '#147B7F',
+    backgroundColor: theme.green,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   disabledButton: {
-    backgroundColor: '#98A4A6',
+    backgroundColor: theme.border,
   },
   pressed: {
     opacity: 0.82,
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
   backButton: {
     height: 56,
     borderRadius: 8,
-    backgroundColor: '#6B2AA8',
+    backgroundColor: theme.raspberry,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
   },
   attribution: {
     textAlign: 'center',
-    color: '#7A8587',
+    color: theme.textMuted,
     fontSize: 12,
     marginTop: 18,
   },
@@ -197,6 +198,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   notFoundText: {
-    color: '#202A2E',
+    color: theme.text,
   },
 });

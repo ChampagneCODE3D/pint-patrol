@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { theme } from '../theme';
 
 export function BreweryCard({ brewery, onViewDetails }) {
   const address = [brewery.address_1, brewery.city, brewery.state_province]
@@ -9,7 +10,7 @@ export function BreweryCard({ brewery, onViewDetails }) {
   return (
     <View style={styles.card}>
       <View style={styles.typeBadge}>
-        <Ionicons name="beer-outline" size={15} color="#147B7F" />
+        <Ionicons name="beer-outline" size={15} color={theme.greenLight} />
         <Text style={styles.typeText}>{brewery.brewery_type || 'Brewery'}</Text>
       </View>
       <Text style={styles.name}>{brewery.name}</Text>
@@ -30,9 +31,9 @@ const styles = StyleSheet.create({
   card: {
     minHeight: 270,
     borderWidth: 1,
-    borderColor: '#CED8D9',
+    borderColor: theme.border,
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: theme.surface,
     padding: 18,
   },
   typeBadge: {
@@ -40,25 +41,25 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#EAF4F3',
+    backgroundColor: theme.surfaceAlt,
     borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   typeText: {
-    color: '#147B7F',
+    color: theme.greenLight,
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'capitalize',
   },
   name: {
-    color: '#202A2E',
+    color: theme.text,
     fontSize: 22,
     fontWeight: '800',
     marginTop: 18,
   },
   address: {
-    color: '#687678',
+    color: theme.textMuted,
     fontSize: 15,
     lineHeight: 22,
     marginTop: 8,
@@ -67,14 +68,14 @@ const styles = StyleSheet.create({
     height: 52,
     marginTop: 'auto',
     borderRadius: 8,
-    backgroundColor: '#147B7F',
+    backgroundColor: theme.green,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
   },
   buttonPressed: {
-    backgroundColor: '#106A6D',
+    backgroundColor: '#2F7E69',
   },
   buttonText: {
     color: '#FFFFFF',
