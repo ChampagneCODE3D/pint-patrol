@@ -1,19 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useReducer, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getBreweries, getMeta, getRandomBrewery } from '../api/breweryApi';
 import { Header } from '../components/Header';
+import { PintFacts } from '../components/PintFacts';
+import { PentacleIcon } from '../components/PentacleIcon';
+import { PrideAccent } from '../components/PrideAccent';
 import { SelectionField } from '../components/SelectionField';
 import { useApiData } from '../hooks/useApiData';
+import { formatRegionLabel, getRegionFlagKey, getRegionInitials, getRegionShortLabel } from '../data/regionLabels';
+import { regionFlagImages } from '../data/regionFlags';
 import { theme as defaultTheme } from '../theme';
 
 const initialFilters = {
@@ -66,7 +73,22 @@ export function SearchScreen({
   const [actionError, setActionError] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [randomLoading, setRandomLoading] = useState(false);
-  const isDark = themeMode === 'dark';
+  const locationRequestId = useRef(0);
+  const { width, height, fontScale } = useWindowDimensions();
+  const desktopWeb = Platform.OS === 'web' && width >= 600;
+  const compactThemeOptions = width < 360;
+  const wrapThemeOptions = width < 300 || fontScale > 1.2;
+  const insets = useSafeAreaInsets();
+  const compact = height - insets.top - insets.bottom < 850;
+  const searchDisabled = !filters.country || !filters.state || !filters.city
+    || searchLoading || Boolean(locationLoading);
+  const getRegionLabel = useCallback(
+    (region) => formatRegionLabel(filters.country, region),
+    [filters.country],
+  );
+  const getRegionImage = (region) => regionFlagImages[getRegionFlagKey(filters.country, region)];
+  const getRegionBadge = (region) => getRegionInitials(filters.country, region);
+  const getShortRegionLabel = (region) => getRegionShortLabel(filters.country, region);
 
   const {
     execute: executeMetaRequest,
@@ -89,12 +111,18 @@ export function SearchScreen({
   }, [metaData, filters.countries.length]);
 
   async function handleCountrySelect(country) {
+    const requestId = ++locationRequestId.current;
     setActionError('');
-    setLocationLoading('state');
     dispatch({ type: 'COUNTRY', value: country, states: [] });
+    if (!country) {
+      setLocationLoading('');
+      return;
+    }
+    setLocationLoading('state');
 
     try {
       const breweries = await getBreweries({ country });
+      if (requestId !== locationRequestId.current) return;
       const states = uniqueSorted(
         breweries
           .filter((brewery) => brewery.brewery_type !== 'closed')
@@ -102,22 +130,30 @@ export function SearchScreen({
       );
       dispatch({ type: 'COUNTRY', value: country, states });
     } catch (_error) {
-      setActionError('Could not load regions for that country.');
+      if (requestId === locationRequestId.current) {
+        setActionError('Could not load regions for that country.');
+      }
     } finally {
-      setLocationLoading('');
+      if (requestId === locationRequestId.current) setLocationLoading('');
     }
   }
 
   async function handleStateSelect(state) {
+    const requestId = ++locationRequestId.current;
     setActionError('');
-    setLocationLoading('city');
     dispatch({ type: 'STATE', value: state, cities: [] });
+    if (!state) {
+      setLocationLoading('');
+      return;
+    }
+    setLocationLoading('city');
 
     try {
       const breweries = await getBreweries({
         country: filters.country,
         state,
       });
+      if (requestId !== locationRequestId.current) return;
       const cities = uniqueSorted(
         breweries
           .filter((brewery) => brewery.brewery_type !== 'closed')
@@ -125,9 +161,11 @@ export function SearchScreen({
       );
       dispatch({ type: 'STATE', value: state, cities });
     } catch (_error) {
-      setActionError('Could not load cities for that region.');
+      if (requestId === locationRequestId.current) {
+        setActionError('Could not load cities for that region.');
+      }
     } finally {
-      setLocationLoading('');
+      if (requestId === locationRequestId.current) setLocationLoading('');
     }
   }
 
@@ -150,7 +188,10 @@ export function SearchScreen({
       );
       navigation.navigate('Results', {
         breweries: openBreweries,
-        location: `${filters.city}, ${filters.state}, ${filters.country}`,
+        country: filters.country,
+        region: filters.state,
+        city: filters.city,
+        location: `${filters.city}, ${getRegionLabel(filters.state)}, ${filters.country}`,
       });
     } catch (_error) {
       setActionError('Could not search breweries. Check your connection and try again.');
@@ -184,35 +225,42 @@ export function SearchScreen({
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
+      <PrideAccent theme={theme} backgroundColor={theme.background} borderRadius={0} />
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, compact && styles.compactContent]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.themeRow}>
+        <View style={[styles.themeRow, compact && styles.compactThemeRow]}>
           <View
             accessibilityRole="radiogroup"
             accessibilityLabel="Color theme"
             style={[
               styles.themeControl,
+              wrapThemeOptions && styles.wrappedThemeControl,
               { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
             ]}
           >
+            <PrideAccent theme={theme} backgroundColor={theme.surfaceAlt} borderRadius={21} />
             {[
-              { id: 'dark', label: 'Dark', icon: 'moon-outline' },
               { id: 'light', label: 'Light', icon: 'sunny-outline' },
+              { id: 'dark', label: 'Dark', icon: 'moon-outline' },
               { id: 'classic', label: 'Classic', icon: 'beer-outline' },
+              { id: 'magic', label: 'Magick', icon: 'pentacle' },
             ].map((option) => {
               const selected = themeMode === option.id;
               return (
                 <Pressable
                   key={option.id}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected }}
+                  accessibilityState={{ checked: selected }}
+                  aria-checked={selected}
                   accessibilityLabel={`${option.label} theme`}
                   onPress={() => onThemeModeChange(option.id)}
                   style={({ pressed }) => [
                     styles.themeOption,
+                    compactThemeOptions && styles.compactThemeOption,
+                    wrapThemeOptions && styles.wrappedThemeOption,
                     selected && [
                       styles.themeOptionSelected,
                       { backgroundColor: theme.surface, borderColor: theme.border },
@@ -220,14 +268,20 @@ export function SearchScreen({
                     pressed && styles.buttonPressed,
                   ]}
                 >
-                  <Ionicons
-                    name={option.icon}
-                    size={15}
-                    color={selected ? theme.raspberryPale : theme.textMuted}
-                  />
+                  {selected && <PrideAccent theme={theme} backgroundColor={theme.surface} borderRadius={17} />}
+                  {option.id === 'magic' ? (
+                    <PentacleIcon size={compactThemeOptions ? 13 : 15} color={selected ? theme.raspberryPale : theme.textMuted} />
+                  ) : (
+                    <Ionicons
+                      name={option.icon}
+                      size={compactThemeOptions ? 13 : 15}
+                      color={selected ? theme.raspberryPale : theme.textMuted}
+                    />
+                  )}
                   <Text
                     style={[
                       styles.themeText,
+                      compactThemeOptions && styles.compactThemeText,
                       { color: selected ? theme.raspberryPale : theme.textMuted },
                     ]}
                   >
@@ -242,7 +296,9 @@ export function SearchScreen({
           title="Discover Your Next Brewery"
           theme={theme}
           isHome
-          brandColor={theme.greenLight}
+          compact={compact}
+          brandColor={theme.brand}
+          selectedCountry={filters.country}
         />
 
         {metaLoading && (
@@ -258,27 +314,44 @@ export function SearchScreen({
           label="Country"
           value={filters.country}
           options={filters.countries}
+          clearOptionLabel=""
+          showClearOptionLabel={false}
           onSelect={handleCountrySelect}
           disabled={metaLoading || filters.countries.length === 0}
           theme={theme}
+          compact={compact}
         />
         <SelectionField
           label="State / Province / Region"
           value={filters.state}
           options={filters.states}
+          clearOptionLabel=""
+          showClearOptionLabel={false}
+          getOptionLabel={getRegionLabel}
+          getOptionShortLabel={getShortRegionLabel}
+          getOptionImage={getRegionImage}
+          getOptionBadge={getRegionBadge}
           onSelect={handleStateSelect}
           disabled={!filters.country || locationLoading === 'state'}
           loading={locationLoading === 'state'}
           theme={theme}
+          compact={compact}
         />
         <SelectionField
           label="City"
+          optionIcon="location-outline"
           value={filters.city}
           options={filters.cities}
-          onSelect={(city) => dispatch({ type: 'CITY', value: city })}
+          clearOptionLabel=""
+          showClearOptionLabel={false}
+          onSelect={(city) => {
+            setActionError('');
+            dispatch({ type: 'CITY', value: city });
+          }}
           disabled={!filters.state || locationLoading === 'city'}
           loading={locationLoading === 'city'}
           theme={theme}
+          compact={compact}
         />
 
         {(actionError || metaError) && (
@@ -292,16 +365,18 @@ export function SearchScreen({
 
         <Pressable
           accessibilityRole="button"
-          disabled={searchLoading}
+          accessibilityState={{ disabled: searchDisabled, busy: searchLoading }}
+          disabled={searchDisabled}
           onPress={handleSearch}
           style={({ pressed }) => [
             styles.primaryButton,
-            isDark && styles.darkSearchButton,
-            !isDark && { backgroundColor: theme.green },
+            compact && styles.compactButton,
+            { backgroundColor: theme.primaryButton },
             pressed && styles.buttonPressed,
-            searchLoading && styles.buttonDisabled,
+            searchDisabled && styles.buttonDisabled,
           ]}
         >
+          <PrideAccent theme={theme} backgroundColor={theme.primaryButton} />
           {searchLoading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
@@ -318,12 +393,14 @@ export function SearchScreen({
           onPress={handleRandom}
           style={({ pressed }) => [
             styles.randomButton,
-            isDark && styles.darkActionButton,
-            !isDark && { backgroundColor: theme.raspberry },
+            compact && styles.compactButton,
+            compact && styles.compactRandomButton,
+            { backgroundColor: theme.secondaryButton },
             pressed && styles.buttonPressed,
             randomLoading && styles.buttonDisabled,
           ]}
         >
+          <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} />
           {randomLoading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
@@ -337,7 +414,7 @@ export function SearchScreen({
                   color="#FFFFFF"
                   style={[
                     styles.randomIconBadge,
-                    { backgroundColor: isDark ? '#744C98' : theme.raspberry },
+                    { backgroundColor: theme.secondaryButton },
                   ]}
                 />
               </View>
@@ -345,8 +422,13 @@ export function SearchScreen({
           )}
         </Pressable>
 
-        <View style={styles.attributionContainer}>
-          <Text style={[styles.attribution, { color: theme.textMuted }]}>
+        <View style={[styles.attributionContainer, compact && styles.compactAttributionContainer, desktopWeb && styles.desktopAttributionContainer]}>
+          <PintFacts
+            theme={theme}
+            compact={compact}
+            onOpenGlossary={() => navigation.navigate('BeerGlossary')}
+          />
+          <Text style={[styles.attribution, { color: theme.raspberryPale }]}>
             Data provided by Open Brewery DB
           </Text>
         </View>
@@ -357,14 +439,15 @@ export function SearchScreen({
 
 const styles = StyleSheet.create({
   themeRow: {
-    width: '100%',
+    alignSelf: 'stretch',
+    marginHorizontal: -12,
     alignItems: 'center',
     marginBottom: 24,
   },
   themeControl: {
     width: '100%',
     height: 42,
-    maxWidth: 320,
+    maxWidth: 480,
     borderWidth: 1,
     borderRadius: 21,
     padding: 3,
@@ -377,19 +460,37 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'transparent',
     borderRadius: 17,
-    paddingHorizontal: 9,
+    paddingHorizontal: 2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 5,
+    gap: 3,
   },
   themeOptionSelected: {
     borderWidth: 1,
   },
+  wrappedThemeControl: {
+    height: 'auto',
+    flexWrap: 'wrap',
+    alignItems: 'stretch',
+  },
+  compactThemeOption: {
+    paddingHorizontal: 0,
+    gap: 2,
+  },
+  wrappedThemeOption: {
+    flexBasis: '50%',
+    flexGrow: 0,
+    height: 'auto',
+    minHeight: 44,
+    paddingVertical: 4,
+  },
   themeText: {
     fontSize: 13,
     fontWeight: '800',
+    flexShrink: 1,
   },
+  compactThemeText: { fontSize: 11 },
   safeArea: {
     flex: 1,
     backgroundColor: defaultTheme.background,
@@ -400,9 +501,15 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
     paddingHorizontal: 22,
-    paddingTop: 12,
+    paddingTop: 24,
     paddingBottom: 24,
   },
+  compactContent: { paddingTop: 6, paddingBottom: 8 },
+  compactThemeRow: { marginBottom: 4 },
+  compactButton: { height: 44 },
+  compactRandomButton: { marginTop: 4 },
+  compactAttributionContainer: { paddingTop: 10 },
+  desktopAttributionContainer: { flexGrow: 0 },
   initialLoading: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -445,12 +552,6 @@ const styles = StyleSheet.create({
     gap: 8,
     marginTop: 12,
   },
-  darkActionButton: {
-    backgroundColor: '#744C98',
-  },
-  darkSearchButton: {
-    backgroundColor: '#237E68',
-  },
   randomIcon: {
     width: 29,
     height: 27,
@@ -481,6 +582,7 @@ const styles = StyleSheet.create({
   attribution: {
     textAlign: 'center',
     color: defaultTheme.textMuted,
-    fontSize: 12,
+    fontSize: 11,
+    fontStyle: 'italic',
   },
 });

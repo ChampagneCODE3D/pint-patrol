@@ -1,0 +1,12 @@
+export const brewingSteps = [
+  { title: 'Four main ingredients', icons: ['water-outline', 'leaf-outline'], text: 'Water, malted grain, hops, and yeast are the usual starting point. Different grains, fruit, spices, or other additions can create different styles.' },
+  { title: 'Malting the grain', icons: ['leaf-outline', 'sunny-outline'], text: 'Grain is allowed to germinate, then dried. This prepares enzymes for brewing and develops flavour and colour. Breweries commonly buy prepared malt from a maltster.' },
+  { title: 'Milling', icons: ['leaf-outline', 'settings-outline'], text: 'Malt is cracked into grist so water can reach the grain inside. Keeping some husk intact helps the grain bed filter liquid later.' },
+  { title: 'Mashing', icons: ['water-outline', 'thermometer-outline'], text: 'The grist meets warm water. Malt enzymes break starch into sugars, creating the sweet liquid called wort. Some brewing methods start with prepared malt extract instead.' },
+  { title: 'Lautering', icons: ['funnel-outline', 'water-outline'], text: 'The sweet wort is separated from the spent grain. Rinsing the grain with water, called sparging, can recover more dissolved sugars.' },
+  { title: 'Boiling and hops', icons: ['flame-outline', 'leaf-outline'], text: 'The wort is boiled. Hop additions contribute bitterness, flavour, and aroma depending on when they are added. Boiling also helps reduce microbes and unwanted volatile compounds.' },
+  { title: 'Cooling the wort', icons: ['thermometer-outline', 'snow-outline'], text: 'The wort is cooled for fermentation and handled carefully to limit contamination. Brewers may also separate hop material and other solids before fermentation.' },
+  { title: 'Fermentation', icons: ['flask-outline', 'beer-outline'], text: 'Yeast converts sugars into alcohol and carbon dioxide, also shaping flavour. Most brewers add a chosen culture; spontaneous fermentation can instead involve microbes from the environment.' },
+  { title: 'Conditioning', icons: ['time-outline', 'hourglass-outline'], text: 'The beer matures as flavours develop and suspended material settles. Some beers are filtered; others are not. Tank or barrel ageing depends on the style and brewery.' },
+  { title: 'Packaging', icons: ['cube-outline', 'beer-outline'], text: 'Beer enters kegs, cans, or bottles. CO2 comes from fermentation or is added. Nitro beers use nitrogen, often with CO2, for a creamy mouthfeel. Packaging limits oxygen and contamination.' },
+];

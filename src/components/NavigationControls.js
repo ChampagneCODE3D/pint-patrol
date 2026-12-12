@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { theme as defaultTheme } from '../theme';
+import { PrideAccent } from './PrideAccent';
 
-export function NavigationControls({ index, count, onPrevious, onNext, theme = defaultTheme }) {
+export function NavigationControls({ index, count, onPrevious, onNext, theme = defaultTheme, compact = false }) {
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, compact && styles.compactRow]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Previous brewery"
@@ -12,14 +13,15 @@ export function NavigationControls({ index, count, onPrevious, onNext, theme = d
         onPress={onPrevious}
         style={({ pressed }) => [
           styles.arrow,
-          { backgroundColor: theme.raspberry },
+          { backgroundColor: theme.secondaryButton },
           count === 0 && styles.disabled,
           pressed && styles.pressed,
         ]}
       >
+        <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} circular />
         <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
       </Pressable>
-      <Text style={[styles.counter, { color: theme.text }]}>
+      <Text style={[styles.counter, { color: theme.brand }]}>
         {count === 0 ? '0 of 0' : `${index + 1} of ${count}`}
       </Text>
       <Pressable
@@ -29,11 +31,12 @@ export function NavigationControls({ index, count, onPrevious, onNext, theme = d
         onPress={onNext}
         style={({ pressed }) => [
           styles.arrow,
-          { backgroundColor: theme.raspberry },
+          { backgroundColor: theme.secondaryButton },
           count === 0 && styles.disabled,
           pressed && styles.pressed,
         ]}
       >
+        <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} circular />
         <Ionicons name="chevron-forward" size={24} color="#FFFFFF" />
       </Pressable>
     </View>
@@ -41,6 +44,7 @@ export function NavigationControls({ index, count, onPrevious, onNext, theme = d
 }
 
 const styles = StyleSheet.create({
+  compactRow: { marginVertical: 6 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -65,7 +69,7 @@ const styles = StyleSheet.create({
   counter: {
     minWidth: 70,
     textAlign: 'center',
-    color: defaultTheme.text,
+    color: defaultTheme.brand,
     fontSize: 16,
     fontWeight: '700',
   },

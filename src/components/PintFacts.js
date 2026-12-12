@@ -1,0 +1,356 @@
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useIsFocused } from '@react-navigation/native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Animated,
+  AppState,
+  PanResponder,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { beerFacts as facts } from '../data/beerFacts';
+import { PrideAccent } from './PrideAccent';
+import { KeggieHops } from './KeggieHops';
+import { PipBackdrop, PipScene } from './PipScene';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const grassPositions = [
+  { top: '18%', left: '7%' },
+  { top: '25%', left: '47%' },
+  { top: '31%', left: '86%' },
+  { top: '38%', left: '65%' },
+  { top: '43%', left: '11%' },
+  { top: '49%', left: '25%' },
+  { top: '56%', left: '62%' },
+  { top: '63%', left: '38%' },
+  { top: '65%', left: '90%' },
+  { top: '70%', left: '9%' },
+  { top: '73%', left: '70%' },
+  { top: '77%', left: '48%' },
+  { top: '84%', left: '82%' },
+];
+
+export function PintFacts({ theme, compact = false, onOpenGlossary }) {
+  const [index, setIndex] = useState(0);
+  const [environmentHeight, setEnvironmentHeight] = useState(compact ? 180 : 220);
+  const [horizonY, setHorizonY] = useState(null);
+  const [paused, setPaused] = useState(false);
+  const [appState, setAppState] = useState(AppState.currentState);
+  const reduceMotion = useReducedMotion();
+  const focused = useIsFocused();
+  const [progress] = useState(() => new Animated.Value(1));
+  const [direction, setDirection] = useState(1);
+  const visible = focused && appState === 'active';
+  const bubbleSurface = theme.factBubbleSurface ?? theme.surfaceAlt;
+  const bubbleBorder = theme.factBubbleBorder ?? theme.border;
+  const companionSurface = theme.prideColors ? '#FFF6DF' : bubbleSurface;
+  const companionBorder = theme.prideColors ? '#6A3F72' : bubbleBorder;
+  const companionText = theme.prideColors ? '#312046' : theme.text;
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', setAppState);
+    return () => subscription.remove();
+  }, []);
+
+  const advance = useCallback((step) => {
+    setDirection(step);
+    setIndex((current) => (current + step + facts.length) % facts.length);
+  }, []);
+
+  const browse = useCallback((step) => {
+    setPaused(true);
+    advance(step);
+  }, [advance]);
+
+  useEffect(() => {
+    if (paused || !visible) return;
+    const timer = setInterval(() => advance(1), 45000);
+    return () => clearInterval(timer);
+  }, [advance, paused, visible]);
+
+  useEffect(() => {
+    if (reduceMotion || !visible) {
+      progress.setValue(1);
+      return;
+    }
+    progress.setValue(0);
+    const animation = Animated.timing(progress, {
+      toValue: 1,
+      duration: 400,
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [index, progress, reduceMotion, visible]);
+
+  const responder = useMemo(() => PanResponder.create({
+    onMoveShouldSetPanResponder: (_, { dx, dy }) =>
+      Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5,
+    onPanResponderRelease: (_, { dx }) => {
+      if (Math.abs(dx) >= 40) browse(dx < 0 ? 1 : -1);
+    },
+  }), [browse]);
+
+  const companionScene = (
+    <View key="companions" style={!theme.prideColors && styles.companionsBelow}>
+      <View style={[styles.dialogueRow, theme.prideColors && styles.prideDialogueRow]}>
+        <View style={styles.keggieColumn}>
+          <View style={[styles.keggieBubble, { backgroundColor: companionSurface, borderColor: companionBorder }]}>
+            <Text style={[styles.keggieHint, { color: companionText }]}>I&apos;m Keggie! Tap Pip-Pip the pint for the glossary.</Text>
+            <View style={[styles.keggieTail, { backgroundColor: companionSurface, borderColor: companionBorder }]} />
+          </View>
+        </View>
+        <View style={styles.muggsyColumn}>
+          <View style={[styles.muggsyBubble, !theme.prideColors && styles.lowerMuggsyBubble, { backgroundColor: companionSurface, borderColor: companionBorder }]}>
+            <Text style={[styles.muggsyHint, { color: companionText }]}>I&apos;m Muggsy! Use the arrows to explore beer facts.</Text>
+            <View style={[styles.muggsyTail, { backgroundColor: companionSurface, borderColor: companionBorder }]} />
+          </View>
+        </View>
+      </View>
+      <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden
+        style={[styles.animalScene, theme.prideColors && styles.prideAnimalScene]}>
+        {!theme.prideColors && (
+          <>
+            <View style={[styles.groundShadow, styles.treeShadow]} />
+            <View style={[styles.groundShadow, styles.dogShadow]} />
+          </>
+        )}
+        <MaterialCommunityIcons name="tree" size={78} color="#176341" style={styles.catTree} accessible={false} />
+        <View style={styles.treeTrunk} />
+        <View style={styles.treeBranch} />
+        <Ionicons name="leaf" size={10} color="#83C77A" style={styles.treeLeafLeft} />
+        <Ionicons name="leaf" size={9} color="#A1D887" style={styles.treeLeafMiddle} />
+        <Ionicons name="leaf" size={10} color="#83C77A" style={styles.treeLeafRight} />
+        <View style={styles.cat}>
+          <KeggieHops theme={theme} />
+        </View>
+        <View style={[styles.dogFence, theme.prideColors && styles.prideDogFence]}>
+          <View style={[styles.fenceGround, { backgroundColor: theme.mascotGround }]} />
+          <View style={[styles.fenceRail, styles.fenceUpperRail]} />
+          <View style={[styles.fenceRail, styles.fenceLowerRail]} />
+          <View style={styles.fencePosts}>
+            {[0, 1, 2, 3].map((post) => <View key={post} style={styles.fencePost} />)}
+          </View>
+        </View>
+        <View style={[styles.dog, theme.prideColors && styles.prideDog]}>
+          <View style={[styles.dogTail, { backgroundColor: theme.raspberryPale }]} />
+          <View style={styles.dogLegs}>
+            {[0, 1].map((leg) => <View key={leg} style={[styles.dogLeg, { backgroundColor: theme.raspberryPale }]} />)}
+          </View>
+          <MaterialCommunityIcons name="keg" size={46} color={theme.raspberryPale} style={styles.dogKeg} accessible={false} />
+          <View style={styles.dogHeadFill} />
+          <Ionicons name="beer-sharp" size={32} color={theme.raspberryPale} style={styles.dogHead} accessible={false} />
+          <View style={[styles.dogEye, { backgroundColor: theme.mascotOutline ?? theme.text }]} />
+          {theme.prideColors && <View style={styles.dogCollar}>{theme.prideColors.map((color) => <View key={color} style={{ flex: 1, backgroundColor: color }} />)}</View>}
+        </View>
+      </View>
+    </View>
+  );
+
+  const factScene = (
+    <View key="fact" onLayout={({ nativeEvent }) => setHorizonY(nativeEvent.layout.y + nativeEvent.layout.height - 8)}>
+      <View style={[styles.bubble, compact && styles.compactBubble, { backgroundColor: bubbleSurface, borderColor: bubbleBorder }]}>
+        <PrideAccent theme={theme} backgroundColor={bubbleSurface} borderRadius={12} />
+        <View style={[styles.bubbleTail, { backgroundColor: bubbleSurface, borderColor: bubbleBorder }]} />
+        <View style={[styles.factWindow, compact && styles.compactFactWindow]} {...responder.panHandlers}>
+          <Animated.Text
+            style={[
+              styles.fact,
+              compact && styles.compactFact,
+              {
+                color: theme.text,
+                opacity: progress,
+                transform: [{
+                  translateX: progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [direction * 24, 0],
+                  }),
+                }],
+              },
+            ]}
+          >
+            {facts[index]}
+          </Animated.Text>
+        </View>
+      </View>
+      <View style={[styles.mascotRow, theme.prideColors && styles.prideMascotRow]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Pip-Pip: open beer glossary"
+          accessibilityHint="Pip-Pip is a pint glass, accompanied by Muggsy Wort, a keg-and-beer-glass dog by a fence, and Keggie Hops, a three-legged cat perched in a tree."
+          onPress={onOpenGlossary}
+          style={({ pressed }) => [
+            styles.sceneButton,
+            pressed && styles.pressed,
+          ]}
+        >
+          {!theme.prideColors && <View pointerEvents="none" style={[styles.groundShadow, styles.pipShadow]} />}
+          <View style={styles.raisedPip}>
+            <PipScene theme={theme} compact={compact} showBackdrop={false} armPose="extended" />
+          </View>
+        </Pressable>
+      </View>
+    </View>
+  );
+
+  return (
+    <View onLayout={({ nativeEvent }) => setEnvironmentHeight(nativeEvent.layout.height)}
+      style={[styles.card, compact && styles.compactCard, { backgroundColor: theme.surface, borderColor: theme.prideColors ? theme.border : (theme.factBubbleBorder ?? theme.raspberryPale) }]}>
+      <PrideAccent theme={theme} backgroundColor={theme.surface} borderRadius={14} />
+      <View pointerEvents="none" style={[styles.environment, theme.prideColors && styles.prideEnvironment]}>
+        <PipBackdrop theme={theme} compact={compact} height={environmentHeight} groundHeight="28%" iconStyle={styles.environmentIcon} flipPrideSky showGround={!theme.prideColors} />
+        {!theme.prideColors && horizonY !== null && (
+          <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden
+            style={[styles.distantGround, { top: horizonY, backgroundColor: theme.mascotGround }]}>
+            {grassPositions.map((position) => (
+              <View key={position.top} style={[styles.grassTuft, position]}>
+                <View style={[styles.grassBlade, styles.grassBladeShort]} />
+                <View style={[styles.grassBlade, styles.grassBladeTall]} />
+                <View style={[styles.grassBlade, styles.grassBladeMedium]} />
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+      <View style={[styles.heading, { backgroundColor: theme.surface }]}>
+        <Text style={[styles.title, { color: theme.greenLight }]}>
+          Brewery Banter with Pip-Pip
+        </Text>
+      </View>
+      {theme.prideColors ? [companionScene, factScene] : [factScene, companionScene]}
+      <View style={styles.controls}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Previous beer fact"
+          onPress={() => browse(-1)}
+          style={({ pressed }) => [styles.control, pressed && styles.pressed]}
+        >
+          <View style={[styles.controlCircle, { borderWidth: theme.prideColors ? 0 : 1.5, borderColor: theme.text, backgroundColor: theme.primaryButton }]}>
+            <PrideAccent theme={theme} backgroundColor={theme.primaryButton} circular />
+            <Ionicons name="chevron-back" size={14} color="#FFFFFF" />
+          </View>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={paused ? 'Play beer facts' : 'Pause beer facts'}
+          accessibilityHint={paused ? 'Start automatic fact rotation' : 'Stop automatic fact rotation'}
+          onPress={() => setPaused((current) => !current)}
+          style={({ pressed }) => [styles.control, pressed && styles.pressed]}
+        >
+          <View style={[styles.controlCircle, { borderWidth: theme.prideColors ? 0 : 1.5, borderColor: theme.text, backgroundColor: theme.secondaryButton }]}>
+            <PrideAccent theme={theme} backgroundColor={theme.secondaryButton} circular />
+            <Ionicons name={paused ? 'play' : 'pause'} size={18} color="#FFFFFF" />
+          </View>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Next beer fact"
+          onPress={() => browse(1)}
+          style={({ pressed }) => [styles.control, pressed && styles.pressed]}
+        >
+          <View style={[styles.controlCircle, { borderWidth: theme.prideColors ? 0 : 1.5, borderColor: theme.text, backgroundColor: theme.primaryButton }]}>
+            <PrideAccent theme={theme} backgroundColor={theme.primaryButton} circular />
+            <Ionicons name="chevron-forward" size={14} color="#FFFFFF" />
+          </View>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    paddingBottom: 8,
+    marginBottom: 12,
+  },
+  environment: { ...StyleSheet.absoluteFillObject, overflow: 'hidden', borderRadius: 13 },
+  prideEnvironment: { top: 3, bottom: 3, left: 3, right: 3, borderRadius: 10 },
+  distantGround: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  grassTuft: { position: 'absolute', flexDirection: 'row', alignItems: 'flex-end', gap: 2, opacity: 0.2 },
+  grassBlade: { width: 3, backgroundColor: '#17191C' },
+  grassBladeShort: { height: 4 },
+  grassBladeMedium: { height: 6 },
+  grassBladeTall: { height: 9 },
+  heading: { alignSelf: 'center', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, marginBottom: 4 },
+  environmentIcon: { top: 8, right: 8 },
+  title: { fontSize: 12, fontWeight: '700', textAlign: 'center', marginBottom: 2 },
+  compactCard: { paddingTop: 4, paddingBottom: 4, marginBottom: 4 },
+  companionsBelow: { marginTop: 8 },
+  dialogueRow: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
+  prideDialogueRow: { marginTop: 20 },
+  keggieColumn: { width: '40%', alignItems: 'center' },
+  keggieBubble: { width: '100%', maxWidth: 150, borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  keggieHint: { fontSize: 11, lineHeight: 14, textAlign: 'center' },
+  keggieTail: { position: 'absolute', left: '50%', marginLeft: -4, bottom: -5, width: 8, height: 8, borderRightWidth: 1, borderBottomWidth: 1, transform: [{ rotate: '45deg' }] },
+  muggsyColumn: { flex: 1, minWidth: 0, alignItems: 'flex-end' },
+  muggsyBubble: { alignSelf: 'flex-end', marginTop: 4, borderWidth: 1, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 },
+  lowerMuggsyBubble: { transform: [{ translateY: 18 }] },
+  muggsyHint: { fontSize: 11, lineHeight: 14, textAlign: 'center' },
+  muggsyTail: { position: 'absolute', left: '35%', bottom: -5, width: 8, height: 8, borderRightWidth: 1, borderBottomWidth: 1, transform: [{ rotate: '45deg' }] },
+  animalScene: { height: 120, marginTop: 8 },
+  prideAnimalScene: { marginTop: 48 },
+  mascotRow: { alignItems: 'center', marginTop: 8 },
+  prideMascotRow: { marginTop: 8 },
+  sceneButton: { width: '100%' },
+  raisedPip: { transform: [{ translateY: -5 }] },
+  groundShadow: { position: 'absolute', height: 6, borderRadius: 6, backgroundColor: '#17191C', opacity: 0.13 },
+  treeShadow: { left: '20%', marginLeft: -19, bottom: 3, width: 38 },
+  dogShadow: { right: 12, bottom: 5, width: 52 },
+  pipShadow: { left: '50%', marginLeft: -18, bottom: 0, width: 36 },
+  catTree: { position: 'absolute', left: '20%', marginLeft: -39, bottom: 4 },
+  treeTrunk: { position: 'absolute', left: '20%', marginLeft: -3, bottom: 7, width: 6, height: 27, backgroundColor: '#84512D' },
+  treeBranch: { position: 'absolute', left: '20%', marginLeft: -8, bottom: 28, width: 4, height: 13, backgroundColor: '#84512D', transform: [{ rotate: '-45deg' }] },
+  treeLeafLeft: { position: 'absolute', left: '20%', marginLeft: -23, bottom: 39, transform: [{ rotate: '-35deg' }] },
+  treeLeafMiddle: { position: 'absolute', left: '20%', marginLeft: -5, bottom: 51 },
+  treeLeafRight: { position: 'absolute', left: '20%', marginLeft: 13, bottom: 35, transform: [{ rotate: '35deg' }] },
+  cat: { position: 'absolute', left: '20%', marginLeft: -27, bottom: 70, width: 54, height: 56 },
+  dogFence: { position: 'absolute', right: 0, bottom: 7, width: 88, height: 34 },
+  prideDogFence: { bottom: 85 },
+  fenceGround: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 5, borderRadius: 3 },
+  fenceRail: { position: 'absolute', left: 0, right: 0, height: 4, borderRadius: 2, backgroundColor: '#925B33' },
+  fenceUpperRail: { top: 9 },
+  fenceLowerRail: { bottom: 5 },
+  fencePosts: { ...StyleSheet.absoluteFillObject, flexDirection: 'row', justifyContent: 'space-between' },
+  fencePost: { width: 5, height: 34, borderRadius: 2, backgroundColor: '#B77B48' },
+  dog: { position: 'absolute', right: 0, bottom: 9, width: 76, height: 53, transform: [{ scaleX: -1 }] },
+  prideDog: { bottom: 87 },
+  dogTail: { position: 'absolute', left: -5, top: 23, width: 19, height: 3, borderRadius: 2 },
+  dogLegs: { position: 'absolute', left: 12, bottom: 0, width: 32, flexDirection: 'row', justifyContent: 'space-between' },
+  dogLeg: { width: 3, height: 11, borderRadius: 2 },
+  dogKeg: { position: 'absolute', left: 9, top: 5, transform: [{ rotate: '90deg' }] },
+  dogHeadFill: { position: 'absolute', right: 11, top: 9, width: 12, height: 17, borderRadius: 2, backgroundColor: '#D9A441', transform: [{ rotate: '45deg' }] },
+  dogHead: { position: 'absolute', right: 2, top: 1, transform: [{ rotate: '45deg' }] },
+  dogEye: { position: 'absolute', right: 12, top: 7, width: 3, height: 3, borderRadius: 2 },
+  dogCollar: { position: 'absolute', right: 23, top: 21, width: 4, height: 12, overflow: 'hidden', borderRadius: 2 },
+  compactBubble: { paddingHorizontal: 6, paddingVertical: 4 },
+  compactFactWindow: { minHeight: 64 },
+  compactFact: { lineHeight: 16 },
+  bubble: { minWidth: 0, borderWidth: 1, borderRadius: 12, padding: 8 },
+  bubbleTail: { position: 'absolute', left: '50%', marginLeft: -6, bottom: -6, width: 12, height: 12, borderRightWidth: 1, borderBottomWidth: 1, transform: [{ rotate: '45deg' }] },
+  factWindow: { overflow: 'hidden', minHeight: 72, justifyContent: 'center' },
+  fact: { fontSize: 13, fontWeight: '500', lineHeight: 18, textAlign: 'center' },
+  controls: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 },
+  control: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  controlCircle: {
+    width: 36,
+    height: 36,
+    borderWidth: 1,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { opacity: 0.75 },
+});
