@@ -35,11 +35,14 @@ export function SelectionField({
         onPress={() => setVisible(true)}
         style={({ pressed }) => [
           styles.field,
-          { backgroundColor: theme.surface, borderColor: theme.border },
+          {
+            backgroundColor: theme.selectionSurface ?? theme.surface,
+            borderColor: theme.border,
+          },
           disabled && [
             styles.disabled,
             {
-              backgroundColor: theme.surfaceAlt,
+              backgroundColor: theme.disabledSurface ?? theme.surfaceAlt,
               borderColor: theme.border,
               opacity: theme.disabledOpacity ?? 0.7,
             },

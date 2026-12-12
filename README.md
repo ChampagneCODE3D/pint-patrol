@@ -65,7 +65,7 @@ These are phone-width web captures of the Search screen, not screenshots from Ex
 | --- | --- |
 | ![Light Search screen with black selector text and chevrons](docs/search-light-black-select.png) | ![Classic Search screen with amber and brown accents](docs/search-classic-earthy.png) |
 
-More captures: [Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [earlier Dark with purple buttons](docs/search-dark-green-lavender.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
+More captures: [Dark with shaded disabled fields](docs/search-dark-disabled-fields.png), [earlier Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [Dark with purple buttons](docs/search-dark-green-lavender.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
 
 Design notes:
 
@@ -73,6 +73,7 @@ Design notes:
 - Dark originally used green and raspberry buttons. A lavender-button experiment with dark text was rejected after feedback; a later version used two purple buttons. The current version pairs green and purple buttons with white text and a green title.
 - Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, a more vivid sky-blue version was tried. The current Light palette instead draws from the wireframe-inspired design, while Classic uses beer-inspired cream, amber, and brown.
 - Light uses black selector values and chevrons for more definition; shaded backgrounds still distinguish unavailable fields.
+- Dark uses white selector values and chevrons, with lighter boxes for available fields and darker boxes for unavailable fields instead of fading their text.
 - The app name and tagline use different colors for visual hierarchy. The random action uses a globe and question mark, and the Search footer moves toward the bottom when extra screen space is available.
 - These are ongoing visual experiments, not final approved designs.
 
