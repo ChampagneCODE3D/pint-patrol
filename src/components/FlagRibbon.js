@@ -1,5 +1,5 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
-import { countryFlagAspectRatios, countryFlags } from '../theme';
+import { countryFlags, flagAspectRatio } from '../theme';
 import { allPrideFlagTypes, PrideFlag } from './PrideFlag';
 
 export function FlagRibbon({ theme, compact = false, flanking = false, selectedCountry = '', onCountryPress, countryOnly = false, touchTargets = false, children }) {
@@ -15,8 +15,8 @@ export function FlagRibbon({ theme, compact = false, flanking = false, selectedC
     }
     const cellStyle = [styles.cell, compact && styles.compactFlag, flanking && compact && styles.miniFlag, touchTargets && styles.touchFlag];
     const flag = (
-      <View style={[styles.countryFlag, { height, width: (height - 2) * countryFlagAspectRatios[item.id] + 2 }, selectedCountry === item.id && { borderColor: theme.brand }]}>
-        <Image source={item.source} style={styles.image} resizeMode="contain" accessibilityRole="image" accessibilityLabel={`${item.id} flag`} />
+      <View style={[styles.countryFlag, { height }, selectedCountry === item.id && { borderColor: theme.brand }]}>
+        <Image source={item.source} style={styles.image} resizeMode="stretch" accessibilityRole="image" accessibilityLabel={`${item.id} flag`} />
       </View>
     );
     return onCountryPress ? (
@@ -58,7 +58,7 @@ export function FlagRibbon({ theme, compact = false, flanking = false, selectedC
 const styles = StyleSheet.create({
   ribbon: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4 },
   cell: { width: 44, height: 20, alignItems: 'center', justifyContent: 'center' },
-  countryFlag: { borderWidth: 1, borderRadius: 2, borderColor: '#202A2E', backgroundColor: 'transparent', overflow: 'hidden' },
+  countryFlag: { aspectRatio: flagAspectRatio, borderWidth: 1, borderRadius: 2, borderColor: '#202A2E', backgroundColor: 'transparent', overflow: 'hidden' },
   compactFlag: { width: 34, height: 14 },
   miniFlag: { width: 26, height: 12 },
   touchFlag: { width: 44, height: 44 },

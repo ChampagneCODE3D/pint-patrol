@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { flagAspectRatio } from '../theme';
 
 const flags = {
   lesbian: { label: 'Sunset lesbian', colors: ['#D52D00', '#FF9A56', '#FFFFFF', '#D362A4', '#A30262'] },
@@ -90,8 +91,8 @@ export function PrideFlag({ type, theme, compact = false, mini = false }) {
 }
 
 const styles = StyleSheet.create({
-  flag: { width: 44, height: 20, borderWidth: 1, borderColor: '#FFF6FF', borderRadius: 2, overflow: 'hidden' },
-  compactFlag: { width: 34, height: 14 },
-  miniFlag: { width: 26, height: 12 },
+  flag: { aspectRatio: flagAspectRatio, height: 20, borderWidth: 1, borderColor: '#FFF6FF', borderRadius: 2, overflow: 'hidden' },
+  compactFlag: { height: 14 },
+  miniFlag: { height: 12 },
   verticalFlag: { flexDirection: 'row' },
 });

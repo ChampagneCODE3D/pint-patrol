@@ -76,7 +76,7 @@ View Details uses an eye icon and an accessible label identifying the brewery. O
 
 Results shows Pip emerging from a magnifying-glass search symbol in every mode, without another fact ticker. "Pint Patrol" uses the shared brand accent, with "Brewery Results" beneath in normal text. Search, Results, Details, and Glossary display all 23 country flags in Light, Dark, and Classic, matched by 23 Pride flags in Magick.
 
-Search places 11 flags on each side of the beer logo and one centrally below: Progress in Magick, or the selected country (the first listed country before selection) otherwise. Results, Details, and Glossary wrap flags above the fixed Back-area divider. Compact Search uses smaller flag drawings to preserve the phone layout. Country flags retain their individual PNG aspect ratios inside transparent cells, avoiding white letterboxing without cropping or stretching national symbols.
+Search places 11 flags on each side of the beer logo and one centrally below: Progress in Magick, or the selected country (the first listed country before selection) otherwise. Results, Details, and Glossary wrap flags above the fixed Back-area divider. Compact Search uses smaller flag drawings to preserve the phone layout. Country, region, and Pride flag drawings use a consistent 3:2 rectangle, so some national and regional artwork is stretched rather than shown in its official proportions.
 
 Magick has upright pentacles on Search and the other discovery screens' Back controls, plus rainbow lens, screen, card, badge, action, and navigation frames. Other themes have no Pride flags or rainbow frames. Alcohol Support remains neutral. The mode selector stays on Search only.
 
@@ -94,19 +94,19 @@ Search includes Pip-Pip, a smiling, foamy pint mascot with arms and legs, their 
 
 Pip-Pip's fact bubble reserves room for four lines and expands for longer text or larger accessibility settings.
 
-In Light, Dark, and Classic, the pets appear below Pip-Pip against one ground color, with pixel-style grass, subtle shadows, and a simple theme-colored scene outline. Magick retains its Pride backdrop and arrangement.
+In Light, Dark, and Classic, the pets appear below Pip-Pip against one ground color, with pixel-style grass, small barley and hop silhouettes, subtle shadows, and a simple theme-colored scene outline. Classic has extra hop silhouettes. Keggie and the tree sit between the left and center controls, while the pets' speech bubbles are staggered. Tree foliage and fence wood use a coordinated palette for each theme. Magick retains its Pride backdrop and arrangement.
 
 #### Fact references
 
 `src/data/beerFactReferences.js` stores scholarly source titles, authors, publication years, DOI/URLs, and the batch review date. It adds 12 source-checked facts and begins auditing the original bank. A fact absent from `beerFactReferences` has not yet been source-checked; the whole bank must not be presented as verified. References are stored separately so the existing string-based ticker remains unchanged. Further additions should be short, source-supported paraphrases without claims that drinking alcohol is beneficial.
 
-Pip-Pip has a small themed backdrop: purple sky and green ground in Dark, pale purple and pale green in Light, and warm tan tones in Classic. Their foam, glass, and feet outlines match their limbs and the main mug accent: pink in Dark, purple in Light, and amber in Classic. The lighter ground in Light and Classic keeps their feet distinct. They have no bow tie.
+Pip-Pip has a small themed backdrop: purple sky and green ground in Dark, pale purple and pale green in Light, and a warm tan sky with muted harvest-green ground in Classic. Their foam, glass, and feet outlines match their limbs and the main mug accent: pink in Dark, purple in Light, and amber in Classic. The lighter ground in Light and Classic keeps their feet distinct. They have no bow tie.
 
 The widened sky has a crescent moon in Dark, a sun in Light, a beer mug in Classic, and a pale moon disc with a dark upright pentagram in Magick. The Search scene uses a vertically flipped six-color Pride backdrop with a Progress Pride chevron; the moon remains upright, and the chevron includes the trans colors. Other Progress Pride flags retain their standard orientation.
 
 Magick's theme selector, closed dropdown fields, dropdown choices, action buttons, and Back buttons have complete rounded Pride rainbow borders; circular navigation/playback controls have complete rainbow rings. Unavailable dropdown fields have dimmer frames. Centers keep their solid high-contrast fills, with no inset stripe crossing the labels or icons. Pip has a matching rainbow frame with a dark backing and dark artwork keylines to separate them from the Pride scenery. These decorations do not intercept taps or increase layout height; the other themes and neutral Alcohol Support controls are unchanged.
 
-Pip's full Banter card and speech bubble also have rainbow borders in Magick. A larger gap below the bubble keeps its tail separate from the rainbow scenery.
+Pip's full Banter card and speech bubble also have rainbow borders in Magick. The three Banter speech bubbles share a light cream surface and dark text in Magick. A larger gap below Pip's bubble keeps its tail separate from the rainbow scenery.
 
 Pip stands inside a static interdimensional portal in Magick: a rainbow outer ring, cyan/pink inner rings, a dark center, and small sparkles, preserving contrast without extra motion or height. The Pint Patrol mug logo also has a rainbow ring in this theme.
 

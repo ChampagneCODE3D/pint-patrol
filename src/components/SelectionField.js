@@ -18,7 +18,7 @@ const unchangedLabel = (value) => value;
 function SelectionSymbol({ image, badge, icon, style, compact = false, reserve = false }) {
   if (image) return (
     <View style={[style, styles.symbolFrame]} accessible={false}>
-      <Image source={image} style={styles.symbolImage} resizeMode="contain" accessible={false} />
+      <Image source={image} style={styles.symbolImage} resizeMode="stretch" accessible={false} />
     </View>
   );
   if (icon) return (
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   flag: {
-    width: 32,
+    width: 31,
     height: 22,
     marginRight: 8,
     borderRadius: 3,
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   optionFlag: {
-    width: 38,
+    width: 35.5,
     height: 25,
     marginRight: 10,
     borderRadius: 3,

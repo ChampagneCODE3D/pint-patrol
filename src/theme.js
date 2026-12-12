@@ -24,6 +24,7 @@ export const theme = {
   mascotSkyIcon: 'moon',
   mascotSkyIconColor: '#FFF4C7',
   mascotGround: '#237E68',
+  scenery: { tree: '#174E4B', leaf: '#76C9AC', leafHighlight: '#A5DAC3', wood: '#665042', rail: '#765F50', post: '#A88A72' },
   pink: '#E59AB5',
   danger: '#FFB3B3',
   dangerSurface: '#4A252C',
@@ -55,6 +56,7 @@ export const lightTheme = {
   mascotSkyIcon: 'sunny',
   mascotSkyIconColor: '#8A4C0E',
   mascotGround: '#A5C6B2',
+  scenery: { tree: '#286C63', leaf: '#8CC8AD', leafHighlight: '#B3DEC5', wood: '#725F51', rail: '#806D5D', post: '#A9927B' },
   pink: '#E59AB5',
   danger: '#772727',
   dangerSurface: '#FBECEC',
@@ -82,7 +84,8 @@ export const classicTheme = {
   mascotSky: '#D8C3A3',
   mascotSkyIcon: 'beer',
   mascotSkyIconColor: '#65402A',
-  mascotGround: '#C3A67D',
+  mascotGround: '#A8B18B',
+  scenery: { tree: '#526232', leaf: '#B1BD71', leafHighlight: '#D5CD88', wood: '#79522E', rail: '#89653D', post: '#B38C5A', extraHops: true },
   pink: '#B97946',
   danger: '#772727',
   dangerSurface: '#FBECEC',
@@ -119,6 +122,7 @@ export const magicTheme = {
   mascotTransColors: ['#5BCEFA', '#F5A9B8', '#FFFFFF', '#F5A9B8', '#5BCEFA'],
   mascotGround: '#368366',
   mascotOutline: '#171020',
+  scenery: { tree: '#14554E', leaf: '#80D3B4', leafHighlight: '#C4E8B4', wood: '#6E483B', rail: '#805741', post: '#C39A6B' },
 };
 
 export const countryFlags = {
@@ -147,28 +151,4 @@ export const countryFlags = {
   'United States': require('../assets/flags/us.png'),
 };
 
-export const countryFlagAspectRatios = {
-  Australia: 160 / 80,
-  Austria: 160 / 107,
-  Belgium: 160 / 139,
-  Canada: 160 / 80,
-  England: 160 / 96,
-  Finland: 160 / 98,
-  France: 160 / 107,
-  Germany: 160 / 96,
-  Ireland: 160 / 80,
-  'Isle of Man': 160 / 80,
-  Italy: 160 / 107,
-  Japan: 160 / 107,
-  Netherlands: 160 / 107,
-  'New Zealand': 160 / 80,
-  Poland: 160 / 100,
-  Portugal: 160 / 107,
-  Scotland: 160 / 96,
-  Singapore: 160 / 107,
-  'South Africa': 160 / 107,
-  'South Korea': 160 / 107,
-  Sweden: 160 / 100,
-  Ukraine: 160 / 107,
-  'United States': 160 / 84,
-};
+export const flagAspectRatio = 3 / 2;

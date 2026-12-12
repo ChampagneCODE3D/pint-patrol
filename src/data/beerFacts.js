@@ -5,7 +5,7 @@ export const beerFacts = [
   'Yeast turns sugars into alcohol and carbon dioxide during fermentation.',
   'Malted barley provides many of the sugars used to brew beer.',
   'Ales and lagers use different types of brewing yeast.',
-  'Roasted malts can give beer coffee-like or chocolate-like flavors.',
+  'Roasted malts can give beer coffee and/or chocolate like flavours and aromas.',
   'An imperial pint is larger than a US pint.',
   'Water makes up most of the volume of beer.',
   'Barley is a cereal grain commonly used in brewing.',
