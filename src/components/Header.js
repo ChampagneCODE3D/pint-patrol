@@ -2,16 +2,23 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 import { theme as defaultTheme } from '../theme';
 
-export function Header({ title, theme = defaultTheme }) {
+export function Header({ title, theme = defaultTheme, isHome = false, brandColor }) {
   return (
     <View style={styles.container}>
+      {isHome && (
+        <Text style={[styles.homeName, { color: brandColor || theme.text }]}>Pint Patrol</Text>
+      )}
       <View style={styles.logoRow}>
         <View style={[styles.iconCircle, { backgroundColor: theme.surfaceAlt }]}>
           <Ionicons name="beer-outline" size={32} color={theme.raspberryPale} />
         </View>
-        <Text style={[styles.title, { color: theme.text }]}>{title}</Text>
+        <Text style={[styles.title, isHome && styles.tagline, { color: theme.text }]}>
+          {title}
+        </Text>
       </View>
-      <Text style={[styles.appName, { color: theme.greenLight }]}>Pint Patrol</Text>
+      {!isHome && (
+        <Text style={[styles.appName, { color: theme.greenLight }]}>Pint Patrol</Text>
+      )}
     </View>
   );
 }
@@ -37,6 +44,16 @@ const styles = StyleSheet.create({
     color: defaultTheme.text,
     fontSize: 24,
     fontWeight: '800',
+    textAlign: 'center',
+  },
+  homeName: {
+    fontSize: 32,
+    fontWeight: '800',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  tagline: {
+    fontSize: 18,
   },
   appName: {
     color: defaultTheme.greenLight,

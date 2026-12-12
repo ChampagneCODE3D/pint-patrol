@@ -36,7 +36,14 @@ export function SelectionField({
         style={({ pressed }) => [
           styles.field,
           { backgroundColor: theme.surface, borderColor: theme.border },
-          disabled && styles.disabled,
+          disabled && [
+            styles.disabled,
+            {
+              backgroundColor: theme.surfaceAlt,
+              borderColor: theme.border,
+              opacity: theme.disabledOpacity ?? 0.7,
+            },
+          ],
           pressed && !disabled && styles.pressed,
         ]}
       >
@@ -70,8 +77,11 @@ export function SelectionField({
             onPress={(event) => event.stopPropagation()}
           >
             <View style={styles.sheetHandle} />
-            <Text style={styles.sheetTitle}>{label}</Text>
-            <ScrollView style={styles.optionList}>
+            <Text style={[styles.sheetTitle, { color: theme.text }]}>{label}</Text>
+            <ScrollView
+              style={styles.optionList}
+              showsVerticalScrollIndicator={false}
+            >
               {sortedOptions.map((option) => (
                 <Pressable
                   key={option}
@@ -82,7 +92,10 @@ export function SelectionField({
                   style={({ pressed }) => [
                     styles.option,
                     { borderBottomColor: theme.border },
-                    option === value && styles.selectedOption,
+                    option === value && [
+                      styles.selectedOption,
+                      { backgroundColor: theme.surfaceAlt },
+                    ],
                     pressed && styles.optionPressed,
                   ]}
                 >
@@ -132,7 +145,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   disabled: {
-    backgroundColor: defaultTheme.surfaceAlt,
     opacity: 0.7,
   },
   pressed: {

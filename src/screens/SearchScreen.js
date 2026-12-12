@@ -55,12 +55,19 @@ function uniqueSorted(values) {
   return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
 }
 
-export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
+export function SearchScreen({
+  navigation,
+  theme,
+  themeMode,
+  onThemeModeChange,
+}) {
   const [filters, dispatch] = useReducer(filterReducer, initialFilters);
   const [locationLoading, setLocationLoading] = useState('');
   const [actionError, setActionError] = useState('');
   const [searchLoading, setSearchLoading] = useState(false);
   const [randomLoading, setRandomLoading] = useState(false);
+  const isDark = themeMode === 'dark';
+  const isLight = themeMode === 'light';
 
   const {
     execute: executeMetaRequest,
@@ -178,48 +185,73 @@ export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.themeRow}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Switch to ${themeMode === 'dark'
-              ? 'light'
-              : themeMode === 'light'
-                ? 'wireframe'
-                : 'dark'} mode`}
-            onPress={onToggleTheme}
-            style={({ pressed }) => [
-              styles.themeButton,
-              { borderColor: theme.border, backgroundColor: theme.surfaceAlt },
-              pressed && styles.buttonPressed,
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Color theme"
+            style={[
+              styles.themeControl,
+              { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
             ]}
           >
-            <Ionicons
-              name={
-                themeMode === 'dark'
-                  ? 'sunny-outline'
-                  : themeMode === 'light'
-                    ? 'color-palette-outline'
-                    : 'moon-outline'
-              }
-              size={18}
-              color={theme.text}
-            />
-            <Text style={[styles.themeText, { color: theme.text }]}>
-              {themeMode === 'dark'
-                ? 'Light mode'
-                : themeMode === 'light'
-                  ? 'Wireframe mode'
-                  : 'Dark mode'}
-            </Text>
-          </Pressable>
+            {[
+              { id: 'dark', label: 'Dark', icon: 'moon-outline' },
+              { id: 'light', label: 'Light', icon: 'sunny-outline' },
+              { id: 'wireframe', label: 'Classic', icon: 'grid-outline' },
+            ].map((option) => {
+              const selected = themeMode === option.id;
+              return (
+                <Pressable
+                  key={option.id}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={`${option.label} theme`}
+                  onPress={() => onThemeModeChange(option.id)}
+                  style={({ pressed }) => [
+                    styles.themeOption,
+                    selected && [
+                      styles.themeOptionSelected,
+                      { backgroundColor: theme.surface, borderColor: theme.border },
+                    ],
+                    pressed && styles.buttonPressed,
+                  ]}
+                >
+                  <Ionicons
+                    name={option.icon}
+                    size={15}
+                    color={selected ? theme.text : theme.textMuted}
+                  />
+                  <Text
+                    style={[
+                      styles.themeText,
+                      { color: selected ? theme.text : theme.textMuted },
+                    ]}
+                  >
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
-        <Header title="Discover Your Next Brewery" theme={theme} />
+        <Header
+          title="Discover Your Next Brewery"
+          theme={theme}
+          isHome
+          brandColor={isDark ? theme.greenLight : theme.text}
+        />
 
         {metaLoading && (
           <View style={styles.initialLoading}>
             <ActivityIndicator size="small" color={theme.greenLight} />
-            <Text style={styles.initialLoadingText}>Loading locations...</Text>
+            <Text style={[styles.initialLoadingText, { color: theme.textMuted }]}>
+              Loading locations...
+            </Text>
           </View>
         )}
 
@@ -251,9 +283,11 @@ export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
         />
 
         {(actionError || metaError) && (
-          <View style={styles.errorBox}>
+          <View style={[styles.errorBox, { backgroundColor: theme.dangerSurface }]}>
             <Ionicons name="warning-outline" size={20} color={theme.danger} />
-            <Text style={styles.errorText}>{actionError || metaError}</Text>
+            <Text style={[styles.errorText, { color: theme.danger }]}>
+              {actionError || metaError}
+            </Text>
           </View>
         )}
 
@@ -263,6 +297,8 @@ export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
           onPress={handleSearch}
           style={({ pressed }) => [
             styles.primaryButton,
+            isDark && styles.darkActionButton,
+            isLight && { backgroundColor: theme.green },
             pressed && styles.buttonPressed,
             searchLoading && styles.buttonDisabled,
           ]}
@@ -283,6 +319,8 @@ export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
           onPress={handleRandom}
           style={({ pressed }) => [
             styles.randomButton,
+            isDark && styles.darkActionButton,
+            isLight && { backgroundColor: theme.raspberry },
             pressed && styles.buttonPressed,
             randomLoading && styles.buttonDisabled,
           ]}
@@ -297,7 +335,9 @@ export function SearchScreen({ navigation, theme, themeMode, onToggleTheme }) {
           )}
         </Pressable>
 
-        <Text style={styles.attribution}>Data provided by Open Brewery DB</Text>
+        <Text style={[styles.attribution, { color: theme.textMuted }]}>
+          Data provided by Open Brewery DB
+        </Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -307,16 +347,32 @@ const styles = StyleSheet.create({
   themeRow: {
     width: '100%',
     alignItems: 'flex-end',
-    marginBottom: 2,
+    marginBottom: 24,
   },
-  themeButton: {
-    height: 38,
+  themeControl: {
+    width: '100%',
+    height: 42,
+    maxWidth: 320,
     borderWidth: 1,
-    borderRadius: 19,
-    paddingHorizontal: 12,
+    borderRadius: 21,
+    padding: 3,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
+  },
+  themeOption: {
+    flex: 1,
+    height: 34,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    borderRadius: 17,
+    paddingHorizontal: 9,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+  },
+  themeOptionSelected: {
+    borderWidth: 1,
   },
   themeText: {
     fontSize: 13,
@@ -376,6 +432,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     marginTop: 12,
+  },
+  darkActionButton: {
+    backgroundColor: '#744C98',
   },
   buttonPressed: {
     opacity: 0.82,

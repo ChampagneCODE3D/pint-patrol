@@ -57,7 +57,24 @@ GitHub Copilot and Microsoft Copilot were used as development and drafting assis
 
 ## Screenshots and wireframes
 
-These are Phase 1 design wireframes, not screenshots of implemented screens.
+### Search screen design iterations
+
+These are phone-width web captures of the Search screen, not screenshots from Expo Go:
+
+| Dark: green title and purple buttons | Light: sky blue and stronger accents |
+| --- | --- |
+| ![Dark Search screen with a green title and purple buttons](docs/search-dark-green-lavender.png) | ![Light Search screen with a sky-blue background and colorful buttons](docs/search-light-blue.png) |
+
+Design notes:
+
+- The Phase 1 wireframe used "Discover Delightful Draught." The current Search screen uses the clearer "Discover Your Next Brewery" and places the larger Pint Patrol name above the logo.
+- Dark originally used green and raspberry buttons. A lavender-button experiment with dark text was rejected after feedback; the current version uses deeper purple buttons with white text and a green title.
+- Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, the background and borders were strengthened, disabled fields were made more legible, and the green and raspberry buttons were made more vivid.
+- These are ongoing visual experiments, not final approved designs.
+
+### Phase 1 wireframes
+
+The following are design wireframes, not screenshots of implemented screens.
 
 Wireframes created using [Whimsical](https://whimsical.com/).
 
@@ -95,7 +112,7 @@ Planned screen flow: **Brewery Search > Brewery Results > Brewery Details**.
 
 ## Visual design
 
-Pint Patrol uses a charcoal, raspberry, green, and pink visual theme. Country selector options include emoji flag representations for the countries currently exposed by Open Brewery DB.
+Pint Patrol offers Dark, Light, and Classic theme choices. The Search screen currently pairs charcoal with green and purple in Dark, and sky blue with green and raspberry in Light. Country selector options use bundled flag images for supported countries.
 
 ## Testing checklist
 

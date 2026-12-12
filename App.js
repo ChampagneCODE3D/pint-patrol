@@ -23,8 +23,6 @@ export default function App() {
     wireframe: wireframeTheme,
   };
   const activeTheme = themes[themeMode];
-  const nextThemeMode =
-    themeMode === 'dark' ? 'light' : themeMode === 'light' ? 'wireframe' : 'dark';
 
   return (
     <View style={[styles.app, { backgroundColor: activeTheme.background }]}>
@@ -44,7 +42,7 @@ export default function App() {
                 {...props}
                 theme={activeTheme}
                 themeMode={themeMode}
-                onToggleTheme={() => setThemeMode(nextThemeMode)}
+                onThemeModeChange={setThemeMode}
               />
             )}
           </Stack.Screen>
