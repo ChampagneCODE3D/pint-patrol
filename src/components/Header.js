@@ -4,13 +4,13 @@ import { theme as defaultTheme } from '../theme';
 
 export function Header({ title, theme = defaultTheme, isHome = false, brandColor }) {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isHome && styles.homeContainer]}>
       {isHome && (
         <Text style={[styles.homeName, { color: brandColor || theme.text }]}>Pint Patrol</Text>
       )}
       <View style={styles.logoRow}>
-        <View style={[styles.iconCircle, { backgroundColor: theme.surfaceAlt }]}>
-          <Ionicons name="beer-sharp" size={38} color={theme.raspberryPale} />
+        <View style={[styles.iconCircle, isHome && styles.homeIconCircle, { backgroundColor: theme.surfaceAlt }]}>
+          <Ionicons name="beer-sharp" size={isHome ? 46 : 38} color={theme.raspberryPale} />
         </View>
         <Text style={[styles.title, isHome && styles.tagline, { color: theme.text }]}>
           {title}
@@ -28,6 +28,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 18,
   },
+  homeContainer: {
+    marginBottom: 28,
+  },
   logoRow: {
     alignItems: 'center',
   },
@@ -39,6 +42,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
+  },
+  homeIconCircle: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
   },
   title: {
     color: defaultTheme.text,

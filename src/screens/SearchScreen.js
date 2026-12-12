@@ -223,12 +223,12 @@ export function SearchScreen({
                   <Ionicons
                     name={option.icon}
                     size={15}
-                    color={selected ? theme.text : theme.textMuted}
+                    color={selected ? theme.raspberryPale : theme.textMuted}
                   />
                   <Text
                     style={[
                       styles.themeText,
-                      { color: selected ? theme.text : theme.textMuted },
+                      { color: selected ? theme.raspberryPale : theme.textMuted },
                     ]}
                   >
                     {option.label}
@@ -307,7 +307,7 @@ export function SearchScreen({
           ) : (
             <>
               <Text style={styles.buttonText}>Search Breweries</Text>
-              <Ionicons name="search" size={20} color="#FFFFFF" />
+              <Ionicons name="search" size={24} color="#FFFFFF" />
             </>
           )}
         </Pressable>
@@ -330,10 +330,10 @@ export function SearchScreen({
             <>
               <Text style={styles.buttonText}>Random Brewery</Text>
               <View style={styles.randomIcon}>
-                <Ionicons name="earth-outline" size={20} color="#FFFFFF" />
+                <Ionicons name="earth-outline" size={24} color="#FFFFFF" />
                 <Ionicons
                   name="help-circle"
-                  size={12}
+                  size={14}
                   color="#FFFFFF"
                   style={[
                     styles.randomIconBadge,
@@ -358,7 +358,7 @@ export function SearchScreen({
 const styles = StyleSheet.create({
   themeRow: {
     width: '100%',
-    alignItems: 'flex-end',
+    alignItems: 'center',
     marginBottom: 24,
   },
   themeControl: {
@@ -452,15 +452,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#237E68',
   },
   randomIcon: {
-    width: 25,
-    height: 23,
+    width: 29,
+    height: 27,
     justifyContent: 'center',
   },
   randomIconBadge: {
     position: 'absolute',
     top: 0,
     right: 0,
-    borderRadius: 6,
+    borderRadius: 7,
   },
   buttonPressed: {
     opacity: 0.82,

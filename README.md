@@ -61,11 +61,11 @@ GitHub Copilot and Microsoft Copilot were used as development and drafting assis
 
 These are phone-width web captures of the Search screen, not screenshots from Expo Go:
 
-| Light: wireframe-inspired | Classic: beer-inspired |
-| --- | --- |
-| ![Earlier Light Search screen with black selector text and chevrons](docs/search-light-black-select.png) | ![Classic Search screen with outlined and sharp foamy beer icons](docs/search-classic-foamy-mugs.png) |
+| Dark | Light | Classic |
+| --- | --- | --- |
+| ![Dark Search screen with centered theme selector](docs/search-dark-centered-controls.png) | ![Light Search screen with centered theme selector](docs/search-light-centered-controls.png) | ![Classic Search screen with centered theme selector](docs/search-classic-centered-controls.png) |
 
-More captures: [Classic with tulip and stange glasses](docs/search-classic-tulip-stange.png), [Classic with a keg and pint glass](docs/search-classic-keg.png), [earlier Classic](docs/search-classic-earthy.png), [Dark with shaded disabled fields](docs/search-dark-disabled-fields.png), [earlier Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [Dark with purple buttons](docs/search-dark-green-lavender.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
+More captures: [Classic with foamy beer icons](docs/search-classic-foamy-mugs.png), [Classic with tulip and stange glasses](docs/search-classic-tulip-stange.png), [Classic with a keg and pint glass](docs/search-classic-keg.png), [earlier Classic](docs/search-classic-earthy.png), [Dark with shaded disabled fields](docs/search-dark-disabled-fields.png), [earlier Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [Dark with purple buttons](docs/search-dark-green-lavender.png), [Light with black selector text](docs/search-light-black-select.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
 
 Design notes:
 
@@ -76,6 +76,7 @@ Design notes:
 - Dark uses white selector values and chevrons, with lighter boxes for available fields and darker boxes for unavailable fields instead of fading their text.
 - The main header uses a sharp foamy beer icon, while the Classic theme selector uses an outlined variant.
 - The app name and tagline use different colors for visual hierarchy. The random action uses a globe and question mark, and the Search footer moves toward the bottom when extra screen space is available.
+- The theme selector is centered, with its selected option matching the enlarged Search beer icon. Additional space above the fields and larger action icons improve the Search layout.
 - These are ongoing visual experiments, not final approved designs.
 
 ### Phase 1 wireframes
