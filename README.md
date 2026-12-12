@@ -63,9 +63,9 @@ These are phone-width web captures of the Search screen, not screenshots from Ex
 
 | Light: wireframe-inspired | Classic: beer-inspired |
 | --- | --- |
-| ![Light Search screen with black selector text and chevrons](docs/search-light-black-select.png) | ![Classic Search screen with amber and brown accents](docs/search-classic-earthy.png) |
+| ![Earlier Light Search screen with black selector text and chevrons](docs/search-light-black-select.png) | ![Classic Search screen with a central keg and pint-glass theme icon](docs/search-classic-keg.png) |
 
-More captures: [Dark with shaded disabled fields](docs/search-dark-disabled-fields.png), [earlier Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [Dark with purple buttons](docs/search-dark-green-lavender.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
+More captures: [Classic before the keg icon](docs/search-classic-earthy.png), [Dark with shaded disabled fields](docs/search-dark-disabled-fields.png), [earlier Dark with contrasting buttons](docs/search-dark-contrasting-buttons.png), [Dark with purple buttons](docs/search-dark-green-lavender.png), [wireframe-inspired Light](docs/search-light-wireframe.png), and [sky-blue Light](docs/search-light-blue.png).
 
 Design notes:
 
@@ -74,6 +74,7 @@ Design notes:
 - Light evolved from a craft-paper look to sky blue and white. After feedback that it lacked contrast, a more vivid sky-blue version was tried. The current Light palette instead draws from the wireframe-inspired design, while Classic uses beer-inspired cream, amber, and brown.
 - Light uses black selector values and chevrons for more definition; shaded backgrounds still distinguish unavailable fields.
 - Dark uses white selector values and chevrons, with lighter boxes for available fields and darker boxes for unavailable fields instead of fading their text.
+- The main header uses a keg icon, while the Classic theme selector uses a pint glass.
 - The app name and tagline use different colors for visual hierarchy. The random action uses a globe and question mark, and the Search footer moves toward the bottom when extra screen space is available.
 - These are ongoing visual experiments, not final approved designs.
 
